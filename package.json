@@ -8,10 +8,13 @@
     "build": "vite build && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test:e2e": "playwright test tests/regression.spec.js tests/seo.spec.js",
-    "test:a11y": "playwright test tests/accessibility.spec.js --project=desktop-chromium --project=mobile-android --project=mobile-iphone"
+    "test:e2e": "playwright test tests/regression.spec.js tests/seo.spec.js tests/indexnow-http.spec.js",
+    "test:indexnow": "node --test scripts/tests/indexnow.test.mjs",
+    "test:a11y": "playwright test tests/accessibility.spec.js --project=desktop-chromium --project=mobile-android --project=mobile-iphone",
+    "test:menu": "playwright test tests/menu-interaction.spec.js --project=desktop-chromium --project=mobile-android --project=mobile-iphone --output=test-results/menu-interaction"
   },
   "dependencies": {
+    "@netlify/blobs": "11.1.11",
     "aos": "^2.3.4",
     "clsx": "^2.1.1",
     "framer-motion": "^12.4.7",
