@@ -115,12 +115,24 @@ export default function CaseStudy({ project }) {
       </div>
       <div id="brief" className="project-brief">
         <section>
-          <h2>{project.client ? 'What ' + project.client + ' needed' : 'Project brief'}</h2>
+          <h2>{project.client ? 'What ' + project.client + ' needed' : 'The challenge'}</h2>
           <p>{project.objective}</p>
+          <p>{project.challenge}</p>
+          <div className="project-example">
+            <h3>{project.example[0]}</h3>
+            <p>{project.example[1]}</p>
+          </div>
         </section>
         <section>
           <h2>What VGL built</h2>
-          {project.workPerformed.map(item => <p key={item}>{item}</p>)}
+          <dl className="project-features">
+            {project.features.map(([name, description]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{description}</dd>
+              </div>
+            ))}
+          </dl>
           <a href={servicePath(project.service)}>{service.name}</a>
         </section>
       </div>

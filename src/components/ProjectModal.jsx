@@ -148,7 +148,7 @@ const ProjectModal = ({ project, onClose }) => {
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <div className="p-6 rounded-2xl bg-black/60 border border-white/10">
               <h4 className="text-xs font-mono uppercase tracking-widest text-brand-readable font-bold mb-3 flex items-center gap-2">
-                <Globe className="w-4 h-4 text-brand-readable" /> Project Objective
+                <Globe className="w-4 h-4 text-brand-readable" /> The challenge
               </h4>
               <p className="text-xs sm:text-sm text-white/80 font-light leading-relaxed">
                 {project.objective}
@@ -157,7 +157,7 @@ const ProjectModal = ({ project, onClose }) => {
 
             <div className="p-6 rounded-2xl bg-black/60 border border-white/10">
               <h4 className="text-xs font-mono uppercase tracking-widest text-brand-readable font-bold mb-3 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-brand-readable" /> Core Tech Stack
+                <Layers className="w-4 h-4 text-brand-readable" /> Project focus
               </h4>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((tech) => (
@@ -177,10 +177,10 @@ const ProjectModal = ({ project, onClose }) => {
               What Was Delivered
             </h4>
             <ul className="grid sm:grid-cols-2 gap-3">
-              {project.workPerformed.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/80 font-light">
+              {project.features.map(([name, description]) => (
+                <li key={name} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/80 font-light">
                   <CheckCircle2 className="w-4 h-4 text-brand-readable shrink-0 mt-0.5" />
-                  <span>{item}</span>
+                  <span><strong className="block mb-1 text-white">{name}</strong>{description}</span>
                 </li>
               ))}
             </ul>

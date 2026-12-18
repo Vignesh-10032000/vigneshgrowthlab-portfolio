@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { projects } from '../src/data/projects.js';
 import {
   PRELOADER,
   collectRuntimeIssues,
@@ -15,6 +16,10 @@ const MODAL = 'div.fixed.inset-0.z-\\[9999\\]';
 const SERVICE_CARDS = '#services div[class*="md:w-[420px]"]';
 const SECTION_IDS = ['home', 'about', 'services', 'work', 'skills', 'process', 'compare', 'faq', 'contact'];
 
+async function expectImageLoaded(locator) {
+  await expect.poll(() => locator.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+}
+
 test.describe('load & runtime', () => {
   test('preloader completes and hero renders', async ({ page, request }) => {
     const initial = await request.get('/');
@@ -22,8 +27,7 @@ test.describe('load & runtime', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.locator(PRELOADER).waitFor({ state: 'detached', timeout: 20_000 });
     await expect(page.locator('#home h1').first()).toBeVisible();
-    await expect.poll(() => page.locator('#home img').first()
-      .evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expectImageLoaded(page.locator('#home img').first());
   });
 
   test('no runtime errors, failed requests or 4xx/5xx during a full scroll', async ({ page, baseURL }) => {
@@ -167,11 +171,11 @@ test.describe('portfolio', () => {
     await gotoHome(page);
     await scrollToSection(page, '#work');
     const cards = page.locator('#work button[aria-label^="Open details modal for"]');
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(projects.length);
     await page.locator('#work button', { hasText: 'Retail POS' }).click();
     await expect(cards).toHaveCount(1);
     await page.locator('#work button', { hasText: /^All/ }).click();
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(projects.length);
   });
 
   test('project modal opens and closes via button and backdrop', async ({ page }) => {
@@ -312,10 +316,37 @@ test.describe('animations & interactive sections', () => {
     await trigger.press('Enter');
     const viewer = page.getByRole('dialog', { name: /Arafa/ });
     await expect(viewer).toBeVisible();
-    await viewer.getByRole('img').evaluate(image => image.decode());
+    await expectImageLoaded(viewer.getByRole('img'));
     await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();
     await expect(trigger).toBeFocused();
+  });
+
+  test('portfolio shows both new screenshots and keeps the attendance dashboard private', async ({ page }) => {
+    await page.goto('/projects/attendify/');
+    await expect(page.getByRole('link', { name: 'Discuss a similar project' })).toHaveAttribute('href', '/#contact');
+    await expect(page.locator('a[href*="attendify.gminedev.org"]')).toHaveCount(0);
+    await expectImageLoaded(page.locator('figure .project-art img'));
+
+    await page.goto('/projects/sree-krishna-textiles/');
+    await expect(page.getByRole('link', { name: 'Visit Sree Krishna Textiles' })).toHaveAttribute('href', 'https://sreekrishnasilks.com/#/');
+    await expectImageLoaded(page.locator('figure .project-art img'));
+  });
+
+  test('Discuss your requirements lands on the contact section after hydration', async ({ page }) => {
+    await page.goto('/projects/nextgen-toys/');
+    await page.getByRole('link', { name: 'Discuss your requirements' }).click();
+    await expect(page).toHaveURL(/\/#contact$/);
+    await expect(page.locator(PRELOADER)).toHaveCount(0);
+    await expect.poll(() => page.locator('#contact h2').evaluate(heading => {
+      const { top, height } = heading.getBoundingClientRect();
+      return height > 0 && top >= 0 && top < window.innerHeight;
+    })).toBe(true);
+    // A panel can occupy space while an entrance animation keeps it transparent.
+    for (const selector of ['#contact-name', '#contact a[href^="mailto:"]']) {
+      await expect.poll(() => page.locator(selector).first()
+        .evaluate(el => el.checkVisibility({ checkOpacity: true }))).toBe(true);
+    }
   });
 
   test('custom cursor present on desktop and absent on touch', async ({ page }, testInfo) => {

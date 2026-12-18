@@ -106,6 +106,23 @@
     padding-block: 2.75rem;
   }
   .project-brief p + p { margin-top: .85rem; }
+  .project-example {
+    margin-top: 1.6rem;
+    border-left: 3px solid #769cff;
+    padding: .25rem 0 .25rem 1.25rem;
+  }
+  .project-example h3, .project-features dt {
+    font: 650 1.15rem/1.35 'Space Grotesk', sans-serif;
+    letter-spacing: -.015em;
+    margin-bottom: .4rem;
+  }
+  .project-example h3 { color: #aac6ff; }
+  .project-features dd { color: #bdcadd; }
+  .project-features div + div {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: var(--divider);
+  }
   .project-brief a { display: inline-block; margin-top: 1.25rem; font-size: .9rem; font-weight: 700; }
   .project-contact { grid-template-columns: 1fr auto; align-items: center; font-size: .9rem; }
   .project-contact p + p { margin-top: .65rem; }
@@ -151,6 +168,13 @@
     radial-gradient(circle at 84% 134%, var(--ink) 0 38%, transparent 38.2%),
     var(--panel);
 
+  &[data-project="attendify"] { --panel: #c9ceff; --ink: #5141c9; --detail: #7edbc7; }
+  &[data-project="sree-krishna-textiles"] {
+    --panel: #ffdfad;
+    --ink: #952953;
+    --detail: #e79764;
+    .project-browser { width: 80%; }
+  }
   &[data-project="rani-sarees"] { --panel: #f7ced9; --ink: #bf5983; --detail: #f7a783; }
   &[data-project="velnirai"] { --panel: #b8dbca; --ink: #267461; --detail: #edc689; }
   &[data-project="restaurant-android-pos"] { --panel: #ffcf97; --ink: #e96e39; --detail: #ffefb4; }

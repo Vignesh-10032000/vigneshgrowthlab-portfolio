@@ -35,7 +35,7 @@ const Navbar = () => {
             : 'bg-black/40 backdrop-blur-md border border-white/10'
         }`}
       >
-        <a href="#home" className="flex items-center gap-3 group">
+        <a href="#home" className="flex items-center gap-3 group lg:shrink-0">
           <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-[#4B72E8]/60 p-0.5 bg-black transition-transform duration-300 group-hover:scale-105 shadow-[0_0_15px_rgba(75,114,232,0.4)]">
             <img
               src="/brand/vgl-logo-navigation.webp"
@@ -45,7 +45,7 @@ const Navbar = () => {
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="flex flex-col">
+          <div className="flex flex-col lg:max-xl:sr-only">
             <span className="font-black text-lg tracking-tight text-white font-netflix leading-none flex items-center gap-1">
               VIGNESH <span className="text-[#4B72E8]">GROWTH LAB</span>
             </span>
@@ -55,12 +55,12 @@ const Navbar = () => {
           </div>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-3 2xl:gap-4">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-xs font-mono uppercase tracking-widest text-white/70 hover:text-brand-readable transition-colors relative py-1 group"
+              className="text-xs font-mono uppercase tracking-normal xl:tracking-wider text-white/70 hover:text-brand-readable transition-colors relative py-1 group"
             >
               {link.name}
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#4B72E8] transition-all duration-300 group-hover:w-full" />
@@ -68,10 +68,10 @@ const Navbar = () => {
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-2 whitespace-nowrap">
           <a
             href="/projects/"
-            className="px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-white/70 bg-white/5 border border-white/15 hover:bg-white/10 transition-all"
+            className="px-2 2xl:px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-white/70 bg-white/5 border border-white/15 hover:bg-white/10 transition-all"
           >
             Portfolio
           </a>
@@ -79,7 +79,7 @@ const Navbar = () => {
             href={waLink()}
             target="_blank"
             rel="noreferrer"
-            className="px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 flex items-center gap-1.5 transition-all"
+            className="px-2 2xl:px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 flex items-center gap-1.5 transition-all"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>WhatsApp</span>
@@ -87,7 +87,7 @@ const Navbar = () => {
 
           <a
             href="#contact"
-            className="netflix-red-btn px-5 py-2.5 rounded-lg text-xs font-mono uppercase tracking-widest flex items-center gap-2 group shadow-[0_0_20px_rgba(75,114,232,0.6)] hover:scale-105 active:scale-95"
+            className="netflix-red-btn px-3 2xl:px-5 py-2.5 rounded-lg text-xs font-mono uppercase tracking-widest flex items-center gap-2 group shadow-[0_0_20px_rgba(75,114,232,0.6)] hover:scale-105 active:scale-95"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             Start Project

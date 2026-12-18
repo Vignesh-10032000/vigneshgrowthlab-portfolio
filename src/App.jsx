@@ -27,6 +27,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   useEffect(() => {
+    // The pinned services section adds height after the browser's initial fragment jump.
+    if (window.location.hash === '#contact') {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'instant' });
+    }
+  }, []);
+
+  useEffect(() => {
     document.addEventListener('click', trackContactLink);
     return () => document.removeEventListener('click', trackContactLink);
   }, []);

@@ -8,7 +8,8 @@ const NetflixPreloader = () => {
   const [complete, setComplete] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
+    if (window.location.hash === '#contact' ||
+        window.matchMedia("(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
       setComplete(true);
       return;
     }

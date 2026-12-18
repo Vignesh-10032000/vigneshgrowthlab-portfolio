@@ -334,7 +334,6 @@
 .homepage-hydration-failed, .homepage-hydration-failed * { cursor: auto !important; }
 .homepage-hydration-failed #contact form { display: none !important; }
 .homepage-hydration-failed [data-aos],
-.homepage-hydration-failed #contact [style*="opacity:0"],
 .homepage-hydration-failed #contact-cta [style*="opacity:0"] { opacity: 1 !important; transform: none !important; }
 .homepage-hydration-failed #services, .homepage-hydration-failed #services [data-service-list] { height: auto; }
 .homepage-hydration-failed #services [data-service-list] { flex-wrap: wrap; gap: 1rem; padding: 6rem 1rem 2rem; }
@@ -352,6 +351,7 @@
   .reveal-pending[data-aos="zoom-in"] { transform: scale(.6); }
   .reveal-ready { transition: opacity .8s cubic-bezier(.215,.61,.355,1), transform .8s cubic-bezier(.215,.61,.355,1); transition-delay: var(--reveal-delay, 0ms); }
   .reveal-pending:focus-within { opacity: 1; transform: none; }
+  #contact:target [data-aos] { opacity: 1; transform: none; transition: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.scroll-smooth { scroll-behavior: auto; }
@@ -382,5 +382,5 @@
   header:has(#mobile-navigation) ~ .floating-whatsapp { display: none; }
 }
 
-/* Keyboard focus must settle before the next Tab or arrow key. */
-html:has(:focus-visible) { scroll-behavior: auto; }
+/* Keyboard focus and direct contact links need an immediate jump. */
+html:has(:focus-visible), html:has(#contact:target) { scroll-behavior: auto; }

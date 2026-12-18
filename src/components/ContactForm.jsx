@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { MessageCircle, Check, ShieldAlert, Phone, Mail, MapPin, Sparkles } from 'lucide-react';
 import {
   CONTACT,
@@ -140,10 +139,7 @@ _Sent via ${BRAND.name} Web Portal_`;
 
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+          <div
             data-aos="fade-right"
             className="lg:col-span-4 flex flex-col gap-6"
           >
@@ -201,12 +197,10 @@ _Sent via ${BRAND.name} Web Portal_`;
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+          <div
+            data-aos="fade-left"
             className="lg:col-span-8 glass-card p-6 sm:p-10 rounded-3xl border-white/10 bg-[#141414]/95 shadow-2xl"
           >
             <p className="mb-4 text-sm text-white/75">This form prepares a message in WhatsApp. Review it before sending. <a className="underline" href="/privacy-policy/">Privacy policy</a></p>
@@ -427,7 +421,7 @@ _Sent via ${BRAND.name} Web Portal_`;
               </button>
 
             </form>
-          </motion.div>
+          </div>
 
         </div>
 
