@@ -304,6 +304,20 @@ test.describe('animations & interactive sections', () => {
     await expect(page.getByText(/Family-owned project/).first()).toBeVisible();
   });
 
+  test('Arafa case study opens the installation photo and restores keyboard focus', async ({ page }) => {
+    await page.goto('/projects/');
+    await page.getByRole('link', { name: 'Restaurant Android POS' }).click();
+    await expect(page.getByRole('heading', { name: 'What Arafa needed' })).toBeVisible();
+    const trigger = page.getByRole('link', { name: 'View full image' });
+    await trigger.press('Enter');
+    const viewer = page.getByRole('dialog', { name: /Arafa/ });
+    await expect(viewer).toBeVisible();
+    await viewer.getByRole('img').evaluate(image => image.decode());
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
   test('custom cursor present on desktop and absent on touch', async ({ page }, testInfo) => {
     await gotoHome(page);
     const dot = page.locator('div.fixed.z-\\[99999\\].w-3.h-3');

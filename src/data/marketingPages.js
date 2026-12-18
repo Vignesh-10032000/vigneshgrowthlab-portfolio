@@ -150,7 +150,6 @@ export const pages = [
   { path: '/projects/', name: 'Project portfolio', intro: 'Explore client installations and websites, a family-owned storefront and VGL’s own retail product.', kind: 'portfolio' },
   ...projects.map(project => ({
     path: projectPath(project), name: project.title, intro: project.shortDesc, kind: 'project', project,
-    sections: [['Project brief', project.objective], ['Delivered scope', project.workPerformed.join(' ')]],
   })),
   ...policyPages,
 ];
