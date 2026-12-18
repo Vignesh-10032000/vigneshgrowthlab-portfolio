@@ -322,10 +322,10 @@ test.describe('animations & interactive sections', () => {
     await expect(trigger).toBeFocused();
   });
 
-  test('portfolio shows both new screenshots and keeps the attendance dashboard private', async ({ page }) => {
+  test('Attendify and Sree Krishna Textiles show screenshots and link to their homepages', async ({ page }) => {
     await page.goto('/projects/attendify/');
-    await expect(page.getByRole('link', { name: 'Discuss a similar project' })).toHaveAttribute('href', '/#contact');
-    await expect(page.locator('a[href*="attendify.gminedev.org"]')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Visit Attendify' })).toHaveAttribute('href', 'https://attendify.gminedev.org/');
+    await expect(page.getByRole('link', { name: 'Discuss your requirements' })).toHaveAttribute('href', '/#contact');
     await expectImageLoaded(page.locator('figure .project-art img'));
 
     await page.goto('/projects/sree-krishna-textiles/');

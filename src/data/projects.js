@@ -105,7 +105,7 @@ export const projects = [
   {
     id: 'attendify', title: 'Attendify', category: 'Custom Software',
     platform: 'Staff attendance software', classification: 'Client project',
-    // Keep the operational dashboard private. Only the redacted screenshot is public.
+    url: 'https://attendify.gminedev.org/',
     shortDesc: 'Attendify helps managers check whether a biometric terminal is online and when it last sent attendance records.',
     objective: 'A member of staff says they clocked in, but their attendance entry is missing. Before marking someone absent, the manager needs to know whether the terminal has sent the morning’s records.',
     challenge: 'A terminal can be online now even if an earlier upload failed. The team needed to see both the device’s current status and the history of the batches it sent, so they could decide whether to investigate the terminal or an individual entry.',
