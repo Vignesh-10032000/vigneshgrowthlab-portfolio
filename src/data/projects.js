@@ -15,6 +15,12 @@ export const projects = [
     contactHeading: 'Planning an online store?',
     technologies: ['E-commerce', 'Product catalogue'], service: 'e-commerce-development',
     photo: 'nextgen-toys', width: 840, height: 377, alt: 'NextGen Toys storefront with its shop-by-age navigation',
+    screenLabel: 'Shop by age',
+    extraScreens: [
+      { screenLabel: 'Ride-on bikes', photo: 'nextgen-bikes', width: 1440, height: 800,
+        caption: 'Ride-on bikes with price and availability filters',
+        alt: 'NextGen Toys ride-on bike collection with product photographs and prices' },
+    ],
   },
   {
     id: 'rani-sarees', title: 'Rani Sarees & Boutique', category: 'Business Website',
@@ -32,6 +38,12 @@ export const projects = [
     contactHeading: 'Want shoppers to enquire about a specific item?',
     technologies: ['Catalogue', 'WhatsApp enquiries'], service: 'website-development',
     photo: 'rani-sarees', width: 840, height: 333, alt: 'Rani Sarees & Boutique catalogue with garment photos and View on WhatsApp buttons',
+    screenLabel: 'Catalogue',
+    extraScreens: [
+      { screenLabel: 'Collections', photo: 'rani-collections', width: 1440, height: 800,
+        caption: 'Clothing collections with individual WhatsApp links',
+        alt: 'Rani Boutique collections for silk sarees, churidhars, kurtis and nightwear' },
+    ],
   },
   {
     id: 'vgl-pos', title: 'VGL POS Software', category: 'Retail POS',
@@ -101,6 +113,12 @@ export const projects = [
     contactHeading: 'Building a catalogue around product photography?',
     technologies: ['E-commerce', 'Collections'], service: 'e-commerce-development',
     photo: 'velnirai', width: 840, height: 282, alt: 'VELNIRAI storefront featuring a green embroidered saree',
+    screenLabel: 'Storefront',
+    extraScreens: [
+      { screenLabel: 'Sarees', photo: 'velnirai-catalogue', width: 1440, height: 800,
+        caption: 'Saree catalogue with search and availability filters',
+        alt: 'VELNIRAI saree grid with colour and weave search, price filters and wishlist controls' },
+    ],
   },
   {
     id: 'attendify', title: 'Attendify', category: 'Custom Software',
@@ -120,6 +138,12 @@ export const projects = [
     contactHeading: 'How does your team check attendance records?',
     technologies: ['Biometric devices', 'Attendance', 'Sync history'], service: 'custom-software',
     photo: 'attendify', width: 1440, height: 619, alt: 'Attendify biometric device dashboard with a heartbeat check and device details hidden',
+    screenLabel: 'Devices',
+    extraScreens: [
+      { screenLabel: 'Overview', photo: 'attendify-overview', width: 1440, height: 585,
+        caption: 'Daily attendance overview with staff totals hidden',
+        alt: 'Attendify overview with date selection, weekly report link and attendance categories' },
+    ],
   },
   {
     id: 'sree-krishna-textiles', title: 'Sree Krishna Textiles', category: 'E-Commerce Store',
@@ -139,6 +163,41 @@ export const projects = [
     contactHeading: 'Planning an online store for your textile business?',
     technologies: ['Collections', 'Quick View', 'Wishlist', 'Shopping cart'], service: 'e-commerce-development',
     photo: 'sree-krishna-textiles', width: 1440, height: 900, alt: 'Sree Krishna Textiles storefront featuring a magenta Kanchipuram silk saree, colour choices and product details',
+    screenLabel: 'Storefront',
+    extraScreens: [
+      { screenLabel: 'Wedding range', photo: 'sree-krishna-wedding', width: 1440, height: 800,
+        caption: 'Wedding collection with fabric, colour and price filters',
+        alt: 'Sree Krishna Textiles wedding sarees with filters, price slider and wishlist controls' },
+    ],
+  },
+  {
+    id: 'pasudhaa-dairy-pos', title: 'Pasudhaa Dairy POS', category: 'Retail POS',
+    platform: 'Dairy billing and inventory', classification: 'Client project',
+    url: 'https://pasudhaadairy.gminedev.org/stock-summary',
+    shortDesc: 'A dairy point-of-sale system that connects sales and purchase bills with stock balances, leakage tracking and daily accounts.',
+    objective: 'When the milk left at closing differs from the register, the team needs to know why. A delivery adds stock, a sale removes it, and a leaking packet reduces what can be sold without bringing in any cash.',
+    challenge: 'Pasudhaa Dairy needed to account for each movement by product and unit. At the counter, staff also needed to distinguish the value of today’s bill from an earlier balance and the payment received.',
+    features: [
+      ['Sales and purchase billing', 'Cashiers can look up a product, check stock, enter quantities and apply GST rates. The purchase form records incoming goods, supplier balances and payments against a voucher.'],
+      ['Stock and leakage', 'The stock summary groups products into nine categories. Staff can trace opening stock, receipts, sales and leakage through to the closing quantity. Fresh milk has a separate daily balancing view.'],
+      ['Shift reports and accounts', 'The daily report brings quantities sold, sales, purchases and payment status together. The accounts team can review outstanding dues and monthly activity through the reporting login.'],
+      ['Printing and tax exports', 'Staff can prepare A4 PDFs or print 80 mm thermal receipts. The system also supports QR codes for GST e-invoices and Excel exports for GSTR-1 preparation.'],
+    ],
+    example: ['Why are two packets missing?', 'Suppose a shift starts with 40 packets, receives 20 and sells 45. The register would show 15 left. Recording two leaking packets separately brings the closing count to 13 without counting them as sales.'],
+    implementation: 'We built the billing screens in React and connected them to a Node.js and Express API. The browser generates PDF invoices with jsPDF. Separate print layouts fit an A4 sheet or an 80 mm receipt roll.',
+    contactHeading: 'Need to reconcile dairy sales and stock?',
+    technologies: ['React', 'Node.js', 'Express', 'Vite', 'jsPDF', 'Excel'], service: 'pos-billing-software',
+    screenLabel: 'Sales', photo: 'pasudhaa-sales', width: 1440, height: 900,
+    caption: 'New sales bill with product lookup and GST options',
+    alt: 'Pasudhaa Dairy sales form with customer fields, stock lookup, tax rates and payment details',
+    extraScreens: [
+      { screenLabel: 'Stock', photo: 'pasudhaa-stock', width: 1440, height: 900,
+        caption: 'Stock summary with private quantities hidden',
+        alt: 'Pasudhaa Dairy stock categories and filters above the product movement register' },
+      { screenLabel: 'Purchases', photo: 'pasudhaa-purchase', width: 1440, height: 790,
+        caption: 'New purchase voucher and supplier settlement',
+        alt: 'Pasudhaa Dairy purchase form with supplier, product, payment and voucher sections' },
+    ],
   },
 ];
 

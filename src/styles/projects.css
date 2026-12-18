@@ -97,6 +97,40 @@
   .project-viewer::backdrop { background: #03070fea; }
   .project-viewer button { min-height: 2.75rem; color: white; }
   .project-viewer img { width: 100%; max-height: 74dvh; object-fit: contain; margin-top: .5rem; }
+  .project-screens, .project-pager {
+    display: flex;
+    gap: .5rem;
+    margin-top: .85rem;
+    font-size: .85rem;
+  }
+  .project-screens { container-type: inline-size; }
+  .project-screens button, .project-pager button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    min-height: 44px;
+    background: #121e32;
+    border: 1px solid #556b8d;
+    border-radius: .55rem;
+    color: #dce6ff;
+    cursor: pointer;
+  }
+  .project-screens button { flex: 1; padding: .45rem; font-weight: 650; }
+  .project-screens img { width: 48px; height: 30px; object-fit: contain; border-radius: .2rem; background: white; }
+  .project-screens button[aria-pressed="true"] {
+    border-color: #95baff;
+    box-shadow: inset 0 0 0 1px #95baff;
+    color: white;
+    background: #223e73;
+  }
+  .project-screens button:hover, .project-pager button:hover { border-color: white; }
+  @container (width < 440px) {
+    .project-screens button { flex-direction: column; font-size: .75rem; gap: .25rem; }
+  }
+  .project-pager { justify-content: space-between; align-items: center; text-align: center; }
+  .project-pager button { flex: 0 0 44px; }
+  .project-viewer:has(.project-pager) img { max-height: 65dvh; }
 
   .project-brief, .project-contact {
     display: grid;
@@ -111,7 +145,8 @@
     border-left: 3px solid #769cff;
     padding: .25rem 0 .25rem 1.25rem;
   }
-  .project-example h3, .project-features dt {
+  .project-implementation { margin-top: 1.6rem; }
+  .project-brief h3, .project-features dt {
     font: 650 1.15rem/1.35 'Space Grotesk', sans-serif;
     letter-spacing: -.015em;
     margin-bottom: .4rem;
@@ -146,10 +181,20 @@
     color: white;
     text-decoration: none;
   }
-  .project-gallery a::after { content: ''; position: absolute; inset: 0; }
+  .project-gallery h2 a::after { content: ''; position: absolute; inset: 0; }
   .project-gallery h2 svg { flex-shrink: 0; }
   .project-gallery a:hover { color: #a3c4ff; }
-  .project-gallery .project-label { margin-bottom: .5rem; }
+  .project-card-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
+  .project-card-meta a {
+    position: relative;
+    color: #b4cbff;
+    font-size: .875rem;
+    font-weight: 650;
+    gap: .25rem;
+    padding-block: .5rem;
+    margin-block: -.5rem;
+  }
+  .project-card-meta a:hover { text-decoration: underline; }
 }
 
 .project-art {
@@ -169,6 +214,12 @@
     var(--panel);
 
   &[data-project="attendify"] { --panel: #c9ceff; --ink: #5141c9; --detail: #7edbc7; }
+  &[data-project="pasudhaa-dairy-pos"] {
+    --panel: #b4ebd4;
+    --ink: #156048;
+    --detail: #f8c761;
+    .project-browser { width: 80%; }
+  }
   &[data-project="sree-krishna-textiles"] {
     --panel: #ffdfad;
     --ink: #952953;

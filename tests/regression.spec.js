@@ -173,7 +173,9 @@ test.describe('portfolio', () => {
     const cards = page.locator('#work button[aria-label^="Open details modal for"]');
     await expect(cards).toHaveCount(projects.length);
     await page.locator('#work button', { hasText: 'Retail POS' }).click();
-    await expect(cards).toHaveCount(1);
+    await expect(cards).toHaveCount(projects.filter(project => project.category === 'Retail POS').length);
+    await expect(page.getByRole('link', { name: 'Visit live site for Pasudhaa Dairy POS' }))
+      .toHaveAttribute('href', 'https://pasudhaadairy.gminedev.org/stock-summary');
     await page.locator('#work button', { hasText: /^All/ }).click();
     await expect(cards).toHaveCount(projects.length);
   });
@@ -331,6 +333,37 @@ test.describe('animations & interactive sections', () => {
     await page.goto('/projects/sree-krishna-textiles/');
     await expect(page.getByRole('link', { name: 'Visit Sree Krishna Textiles' })).toHaveAttribute('href', 'https://sreekrishnasilks.com/#/');
     await expectImageLoaded(page.locator('figure .project-art img'));
+  });
+
+  test('project gallery exposes direct links for the public projects', async ({ page }) => {
+    await page.goto('/projects/');
+    for (const project of projects.filter(item => item.url)) {
+      const visit = page.getByRole('link', { name: 'Visit site for ' + project.title, exact: true });
+      await expect(visit).toHaveAttribute('href', project.url);
+      await visit.click({ trial: true });
+    }
+  });
+
+  test('Pasudhaa screenshots switch in the case study and full image viewer', async ({ page }) => {
+    await page.goto('/projects/pasudhaa-dairy-pos/');
+    await expect(page.getByRole('link', { name: 'Visit Pasudhaa Dairy POS' }))
+      .toHaveAttribute('href', 'https://pasudhaadairy.gminedev.org/stock-summary');
+    const screens = page.getByRole('group', { name: 'Project screenshots' });
+    await expect(screens.getByRole('button')).toHaveCount(3);
+    await screens.getByRole('button', { name: 'Stock' }).click();
+    const trigger = page.getByRole('link', { name: 'View full image' });
+    await expect(trigger).toHaveAttribute('href', '/images/proof/pasudhaa-stock.webp');
+    await trigger.press('Enter');
+    const dialog = page.getByRole('dialog');
+    await expectImageLoaded(dialog.getByRole('img'));
+    await dialog.getByRole('button', { name: 'Next screenshot' }).click();
+    await expect(dialog.getByRole('img')).toHaveAttribute('src', '/images/proof/pasudhaa-purchase.webp');
+    await expectImageLoaded(dialog.getByRole('img'));
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.getByRole('img')).toHaveAttribute('src', '/images/proof/pasudhaa-sales.webp');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await expect(screens.getByRole('button', { name: 'Sales' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('Discuss your requirements lands on the contact section after hydration', async ({ page }) => {
