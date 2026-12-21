@@ -232,9 +232,9 @@ const About = () => {
         <div className="space-y-8" data-aos="fade-up">
           <h3 className="text-2xl font-black tracking-tight text-white sm:text-3xl">Credentials</h3>
           <figure className="my-6 max-w-lg">
-            <img src="/images/proof/workstation.webp" srcSet="/images/proof/workstation-small.webp 320w, /images/proof/workstation.webp 840w"
-              sizes="(max-width: 640px) 90vw, 500px" width="840" height="598" loading="lazy"
-              alt="Vignesh’s development desk with a monitor, laptop and keyboard" />
+            <img src="/images/proof/workstation.webp" srcSet="/images/proof/workstation-small.webp 640w, /images/proof/workstation.webp 1536w"
+              sizes="(max-width: 640px) 90vw, 500px" width="1536" height="864" loading="lazy"
+              alt="Two laptops and a potted plant beneath the Vignesh Growth Lab sign" />
             <figcaption>VGL development workspace</figcaption>
           </figure>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
