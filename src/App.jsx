@@ -4,7 +4,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { observeReveals } from './utils/reveals';
 
-import NetflixPreloader from './components/NetflixPreloader';
 import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -28,8 +27,9 @@ gsap.registerPlugin(ScrollTrigger);
 function App() {
   useEffect(() => {
     // The pinned services section adds height after the browser's initial fragment jump.
-    if (window.location.hash === '#contact') {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'instant' });
+    const target = window.location.hash;
+    if (target === '#contact' || target === '#work') {
+      document.querySelector(target)?.scrollIntoView({ behavior: 'instant' });
     }
   }, []);
 
@@ -71,9 +71,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-[#050505] text-white min-h-screen relative font-sans selection:bg-brand-action selection:text-white">
-        <NetflixPreloader />
-
+      <div className="bg-canvas text-ink min-h-screen relative font-sans selection:bg-brand-action selection:text-white">
         <CustomCursor />
         <Navbar />
         <main>
@@ -90,7 +88,7 @@ function App() {
           <ContactForm />
           <ContactCTA />
         </main>
-        <Footer />
+        <Footer home />
         <FloatingWhatsApp />
       </div>
     </MotionConfig>

@@ -9,7 +9,7 @@ try {
     build: { ssr: 'src/entry-server.jsx', outDir: serverDir, copyPublicDir: false },
   });
 
-  const { renderPage, pages, marketingHead, sitemap } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
+  const { renderPage, renderStaticFooter, pages, marketingHead, sitemap } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
   const output = join(process.cwd(), 'dist');
   const html = await readFile(join(output, 'index.html'), 'utf8');
   const manifestPath = join(output, '.vite', 'manifest.json');
@@ -29,6 +29,13 @@ try {
     await writeFile(file, html.replace('<!--vgl-head-->', () => page ? marketingHead(page) : marketingHead(page) + '\n' + homeResources)
       .replace(root, () => '<div id="root">' + renderPage(page) + '</div>'));
   }
+  // Keep the noindex error page static, including its links and cookie policy fallback.
+  const errorFile = join(output, '404.html');
+  const errorPage = await readFile(errorFile, 'utf8');
+  const styles = manifest['index.html'].css.map(file => '<link rel="stylesheet" href="/' + file + '">').join('\n');
+  await writeFile(errorFile, errorPage.replace('<!--vgl-styles-->', styles)
+    .replace('<!--vgl-footer-->', () => renderStaticFooter()));
+
   await writeFile(join(output, 'sitemap.xml'), sitemap());
   if (['deploy-preview', 'branch-deploy'].includes(process.env.CONTEXT)) {
     const headers = join(output, '_headers');

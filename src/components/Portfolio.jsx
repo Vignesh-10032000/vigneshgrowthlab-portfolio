@@ -32,10 +32,10 @@ const Portfolio = () => {
       );
 
   return (
-    <section id="work" className="bg-[#050505] relative font-sans text-white w-full py-28 select-none border-t border-white/10">
+    <section id="work" className="bg-canvas relative font-sans text-ink w-full py-28 select-none border-t border-ink/10">
       
       <div className="absolute top-12 left-0 w-full flex items-start justify-center pointer-events-none z-0 overflow-hidden opacity-[0.03]">
-        <div aria-hidden="true" data-decoration="CLIENT WORK" className="text-[18vw] font-black font-netflix text-white tracking-tighter leading-none whitespace-nowrap uppercase" />
+        <div aria-hidden="true" data-decoration="CLIENT WORK" className="text-[18vw] font-black font-netflix text-ink tracking-tighter leading-none whitespace-nowrap uppercase" />
       </div>
 
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] bg-[#4B72E8]/15 rounded-full blur-[180px] pointer-events-none z-0" />
@@ -43,21 +43,21 @@ const Portfolio = () => {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8">
         
         <div className="flex flex-col items-start space-y-4 mb-12" data-aos="fade-up">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded bg-black/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-xs font-mono uppercase tracking-widest text-white shadow-2xl">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded bg-inset/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-xs font-mono uppercase tracking-widest text-ink shadow-2xl">
             <span className="w-2 h-2 rounded-full bg-[#4B72E8] animate-ping"></span>
             <span className="text-brand-readable font-bold">EPISODE 03</span>
             <span aria-hidden="true" className="text-readable-muted">|</span>
             <span>PROJECT PORTFOLIO</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-ink leading-tight">
             CLIENT WORK & <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4B72E8] via-blue-500 to-cyan-400 drop-shadow-[0_0_30px_rgba(75,114,232,0.4)]">
+            <span className="text-transparent bg-clip-text section-gradient">
               VGL PROJECTS.
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg text-white/70 font-light leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-lg text-ink/70 font-light leading-relaxed max-w-3xl">
             Explore storefronts, billing counters and custom software. Each case study identifies the client, family or product context.
           </p>
         </div>
@@ -76,12 +76,12 @@ const Portfolio = () => {
                 className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-mono tracking-wider transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer border focus-visible:outline-offset-[-3px] ${
                   activeCategory === cat
                     ? 'bg-brand-action border-brand-readable text-white shadow-[0_0_20px_rgba(75,114,232,0.6)] font-bold scale-105'
-                    : 'bg-[#141414] border-control-edge text-white/70 hover:text-white hover:border-brand-readable'
+                    : 'bg-panel border-control-edge text-ink/70 hover:text-ink hover:border-brand-readable'
                 }`}
               >
                 <span>{cat}</span>
                 <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                  activeCategory === cat ? 'bg-black/30 text-white' : 'bg-white/10 text-readable-muted'
+                  activeCategory === cat ? 'bg-black/30 text-white' : 'bg-ink/10 text-readable-muted'
                 }`}>
                   {count}
                 </span>
@@ -102,7 +102,7 @@ const Portfolio = () => {
                   
                   <div 
                     onClick={() => openProject(project)}
-                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-black border border-white/10 group-hover:border-[#4B72E8]/50 transition-colors"
+                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-black border border-ink/10 group-hover:border-[#4B72E8]/50 transition-colors"
                   >
                     <ProjectImage project={project} />
                     
@@ -133,23 +133,23 @@ const Portfolio = () => {
 
                   <h3 
                     onClick={() => openProject(project)}
-                    className="text-xl font-black font-heading text-white mb-2.5 group-hover:text-brand-readable transition-colors leading-tight"
+                    className="text-xl font-black font-heading text-ink mb-2.5 group-hover:text-brand-readable transition-colors leading-tight"
                   >
                     {project.title}
                   </h3>
 
-                  <p className="text-xs text-white/70 font-light leading-relaxed mb-6 line-clamp-2">
+                  <p className="text-xs text-ink/70 font-light leading-relaxed mb-6 line-clamp-2">
                     {project.shortDesc}
                   </p>
 
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between mt-auto">
+                <div className="pt-4 border-t border-ink/10 flex items-center justify-between mt-auto">
                   <div className="flex flex-wrap gap-1.5 max-w-[70%]">
                     {project.technologies.slice(0, 3).map((tech, tIdx) => (
                       <span
                         key={tIdx}
-                        className="text-[10px] font-mono text-white/60 bg-white/5 px-2 py-0.5 rounded border border-white/10 group-hover:border-[#4B72E8]/30 transition-colors"
+                        className="text-[10px] font-mono text-readable-muted bg-ink/5 px-2 py-0.5 rounded border border-ink/10 group-hover:border-[#4B72E8]/30 transition-colors"
                       >
                         {tech}
                       </span>
@@ -166,7 +166,7 @@ const Portfolio = () => {
                           event.stopPropagation();
                           emitConversion('project_link_click', project.id);
                         }}
-                        className="w-8 h-8 rounded-full bg-white/5 hover:bg-brand-action text-white flex items-center justify-center transition-all duration-300 border border-control-edge hover:border-brand-readable shadow-md"
+                        className="w-8 h-8 rounded-full bg-ink/5 hover:bg-brand-action text-ink hover:text-white flex items-center justify-center transition-all duration-300 border border-control-edge hover:border-brand-readable shadow-md"
                         aria-label={`Visit live site for ${project.title}`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -174,7 +174,7 @@ const Portfolio = () => {
                     )}
                     <button
                       onClick={() => openProject(project)}
-                      className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/20 text-white flex items-center justify-center transition-all duration-300 border border-control-edge"
+                      className="w-8 h-8 rounded-full bg-ink/5 hover:bg-ink/20 text-ink flex items-center justify-center transition-all duration-300 border border-control-edge"
                       aria-label={`Open details modal for ${project.title}`}
                     >
                       <ArrowUpRight className="w-4 h-4" />

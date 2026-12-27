@@ -1,7 +1,6 @@
 import { test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PRELOADER } from './helpers';
 
 const RUNS = 3;
 const LABEL = process.env.PERF_LABEL || 'run';
@@ -36,28 +35,17 @@ async function measureLoad(browser, projectUse, baseURL) {
     );
   });
 
-  await page.addInitScript((selector) => {
-    window.__vitals = { lcp: 0, cls: 0, preloaderCleared: null };
-    let foundPreloader = false;
-    const observer = new MutationObserver(() => {
-      if (document.querySelector(selector)) {
-        foundPreloader = true;
-      } else if (foundPreloader) {
-        window.__vitals.preloaderCleared = performance.now();
-        observer.disconnect();
-      }
-    });
-    observer.observe(document, { childList: true, subtree: true });
+  await page.addInitScript(() => {
+    window.__vitals = { lcp: 0, cls: 0 };
     new PerformanceObserver((list) => {
       for (const e of list.getEntries()) window.__vitals.lcp = e.startTime;
     }).observe({ type: 'largest-contentful-paint', buffered: true });
     new PerformanceObserver((list) => {
       for (const e of list.getEntries()) if (!e.hadRecentInput) window.__vitals.cls += e.value;
     }).observe({ type: 'layout-shift', buffered: true });
-  }, PRELOADER);
+  });
 
   await page.goto(baseURL, { waitUntil: 'load', timeout: 180_000 });
-  await page.locator(PRELOADER).waitFor({ state: 'detached', timeout: 60_000 });
   await page.waitForTimeout(3000);
 
   const timing = await page.evaluate(() => {
@@ -70,7 +58,6 @@ async function measureLoad(browser, projectUse, baseURL) {
       loadEvent: nav.loadEventEnd,
       lcp: window.__vitals.lcp,
       cls: window.__vitals.cls,
-      preloaderCleared: window.__vitals.preloaderCleared,
     };
   });
 
@@ -89,7 +76,6 @@ async function measureLoad(browser, projectUse, baseURL) {
 async function measureScroll(browser, projectUse, baseURL) {
   const { context, page, cdp } = await newMeasuredPage(browser, projectUse);
   await page.goto(baseURL, { waitUntil: 'load' });
-  await page.locator(PRELOADER).waitFor({ state: 'detached', timeout: 30_000 });
   await page.waitForTimeout(1500);
   await cdp.send('Performance.enable');
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -141,7 +127,7 @@ test('load metrics (local network, 4x CPU throttle)', async ({ browser, baseURL 
   test.setTimeout(900_000);
   const runs = [];
   for (let i = 0; i < RUNS; i++) runs.push(await measureLoad(browser, testInfo.project.use, baseURL));
-  const keys = ['ttfb', 'fcp', 'lcp', 'cls', 'preloaderCleared', 'domContentLoaded', 'loadEvent', 'totalBytes', 'imageBytesBeforeScroll', 'requests'];
+  const keys = ['ttfb', 'fcp', 'lcp', 'cls', 'domContentLoaded', 'loadEvent', 'totalBytes', 'imageBytesBeforeScroll', 'requests'];
   const summary = Object.fromEntries(keys.map((k) => [k, median(runs.map((r) => r[k]))]));
   const out = path.join('audit', LABEL, `load-${testInfo.project.name}.json`);
   fs.mkdirSync(path.dirname(out), { recursive: true });

@@ -114,25 +114,25 @@ _Sent via ${BRAND.name} Web Portal_`;
   };
 
   return (
-    <section id="contact" className="py-28 bg-[#050505] relative z-10 select-none overflow-x-clip">
+    <section id="contact" className="py-28 bg-canvas relative z-10 select-none overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         
         <div className="flex flex-col items-start space-y-4 mb-16" data-aos="fade-up">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded bg-black/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-xs font-mono uppercase tracking-widest text-white shadow-2xl">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded bg-inset/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-xs font-mono uppercase tracking-widest text-ink shadow-2xl">
             <span className="w-2 h-2 rounded-full bg-[#4B72E8] animate-ping"></span>
             <span className="text-brand-readable font-bold">FINALE</span>
             <span aria-hidden="true" className="text-readable-muted">|</span>
             <span>START YOUR PROJECT TODAY</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-ink leading-tight">
             LET&apos;S BUILD <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4B72E8] via-blue-500 to-cyan-400 drop-shadow-[0_0_30px_rgba(75,114,232,0.4)]">
+            <span className="text-transparent bg-clip-text section-gradient">
               SOMETHING GREAT TOGETHER.
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg text-white/70 font-light leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-lg text-ink/70 font-light leading-relaxed max-w-3xl">
             Tell Vignesh about your project goals, budget and timeline.
           </p>
         </div>
@@ -143,7 +143,7 @@ _Sent via ${BRAND.name} Web Portal_`;
             data-aos="fade-right"
             className="lg:col-span-4 flex flex-col gap-6"
           >
-            <div className="glass-card p-8 rounded-3xl border-white/10 bg-[#141414]/90 shadow-2xl">
+            <div className="glass-card p-8 rounded-3xl border-ink/10 bg-panel/90 shadow-2xl">
               <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-brand-readable mb-6">
                 Direct Contact Channels
               </h3>
@@ -155,12 +155,12 @@ _Sent via ${BRAND.name} Web Portal_`;
                   rel="noreferrer"
                   className="flex items-center gap-4 group"
                 >
-                  <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 group-hover:scale-110 transition-transform">
+                  <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-success group-hover:scale-110 transition-transform">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[10px] font-mono text-readable-muted uppercase block font-bold">WhatsApp / Direct Line</span>
-                    <span className="text-base font-black text-white group-hover:text-emerald-400 transition-colors">{CONTACT.phoneDisplay}</span>
+                    <span className="text-base font-black text-ink group-hover:text-success transition-colors">{CONTACT.phoneDisplay}</span>
                   </div>
                 </a>
 
@@ -170,29 +170,29 @@ _Sent via ${BRAND.name} Web Portal_`;
                   </div>
                   <div>
                     <span className="text-[10px] font-mono text-readable-muted uppercase block font-bold">Official Email</span>
-                    <span className="text-sm font-bold text-white group-hover:text-brand-readable break-all">{CONTACT.email}</span>
+                    <span className="text-sm font-bold text-ink group-hover:text-brand-readable break-all">{CONTACT.email}</span>
                   </div>
                 </a>
 
                 <div className="flex items-center gap-4">
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-white">
+                  <div className="p-3 rounded-xl bg-ink/5 border border-ink/10 text-ink">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[10px] font-mono text-readable-muted uppercase block font-bold">Location</span>
-                    <span className="text-sm font-bold text-white">{CONTACT.location}</span>
+                    <span className="text-sm font-bold text-ink">{CONTACT.location}</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border-white/10 bg-[#141414]/80 flex items-start gap-4 shadow-xl">
+            <div className="glass-card p-6 rounded-2xl border-ink/10 bg-panel/80 flex items-start gap-4 shadow-xl">
               <div className="p-2.5 rounded-xl bg-[#4B72E8]/10 text-brand-readable border border-[#4B72E8]/20">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-xs font-mono font-bold text-white uppercase tracking-wider mb-1">Project quotation</h4>
-                <p className="text-xs text-white/60 font-light leading-relaxed">
+                <h4 className="text-xs font-mono font-bold text-ink uppercase tracking-wider mb-1">Project quotation</h4>
+                <p className="text-xs text-readable-muted font-light leading-relaxed">
                   Tell us what you need. We will review the scope, delivery and ongoing costs with you.
                 </p>
               </div>
@@ -201,14 +201,14 @@ _Sent via ${BRAND.name} Web Portal_`;
 
           <div
             data-aos="fade-left"
-            className="lg:col-span-8 glass-card p-6 sm:p-10 rounded-3xl border-white/10 bg-[#141414]/95 shadow-2xl"
+            className="lg:col-span-8 glass-card p-6 sm:p-10 rounded-3xl border-ink/10 bg-panel/95 shadow-2xl"
           >
-            <p className="mb-4 text-sm text-white/75">This form prepares a message in WhatsApp. Review it before sending. <a className="underline" href="/privacy-policy/">Privacy policy</a></p>
+            <p className="mb-4 text-sm text-ink/75">This form prepares a message in WhatsApp. Review it before sending. <a className="underline" href="/privacy-policy/">Privacy policy</a></p>
             <form onSubmit={handleSubmit} className="space-y-8">
               
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="contact-name" className="text-xs font-mono font-bold uppercase tracking-wider text-white block">
+                  <label htmlFor="contact-name" className="text-xs font-mono font-bold uppercase tracking-wider text-ink block">
                     Your Name <span className="text-brand-readable">*</span>
                   </label>
                   <input
@@ -218,19 +218,19 @@ _Sent via ${BRAND.name} Web Portal_`;
                     value={formData.name}
                     onChange={handleInputChange}
                     placeholder="e.g. John Doe"
-                    className={`w-full bg-[#050505] border ${
+                    className={`w-full bg-canvas border ${
                       errors.name ? 'border-red-500' : 'border-control-edge focus:border-brand-readable'
-                    } rounded-xl px-4 py-3.5 text-sm text-white transition-colors placeholder:text-readable-muted font-mono`}
+                    } rounded-xl px-4 py-3.5 text-sm text-ink transition-colors placeholder:text-readable-muted font-mono`}
                   />
                   {errors.name && (
-                    <span className="text-xs text-red-400 font-mono flex items-center gap-1">
+                    <span className="text-xs text-error font-mono flex items-center gap-1">
                       <ShieldAlert className="w-3.5 h-3.5" /> {errors.name}
                     </span>
                   )}
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="contact-whatsapp" className="text-xs font-mono font-bold uppercase tracking-wider text-white block">
+                  <label htmlFor="contact-whatsapp" className="text-xs font-mono font-bold uppercase tracking-wider text-ink block">
                     WhatsApp Number <span className="text-brand-readable">*</span>
                   </label>
                   <input
@@ -240,12 +240,12 @@ _Sent via ${BRAND.name} Web Portal_`;
                     value={formData.whatsapp}
                     onChange={handleInputChange}
                     placeholder="e.g. +91 9876543210"
-                    className={`w-full bg-[#050505] border ${
+                    className={`w-full bg-canvas border ${
                       errors.whatsapp ? 'border-red-500' : 'border-control-edge focus:border-brand-readable'
-                    } rounded-xl px-4 py-3.5 text-sm text-white transition-colors placeholder:text-readable-muted font-mono`}
+                    } rounded-xl px-4 py-3.5 text-sm text-ink transition-colors placeholder:text-readable-muted font-mono`}
                   />
                   {errors.whatsapp && (
-                    <span className="text-xs text-red-400 font-mono flex items-center gap-1">
+                    <span className="text-xs text-error font-mono flex items-center gap-1">
                       <ShieldAlert className="w-3.5 h-3.5" /> {errors.whatsapp}
                     </span>
                   )}
@@ -254,7 +254,7 @@ _Sent via ${BRAND.name} Web Portal_`;
 
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="contact-email" className="text-xs font-mono font-bold uppercase tracking-wider text-white block">
+                  <label htmlFor="contact-email" className="text-xs font-mono font-bold uppercase tracking-wider text-ink block">
                     Email Address <span className="text-brand-readable">*</span>
                   </label>
                   <input
@@ -264,19 +264,19 @@ _Sent via ${BRAND.name} Web Portal_`;
                     value={formData.email}
                     onChange={handleInputChange}
                     placeholder="e.g. john@brand.com"
-                    className={`w-full bg-[#050505] border ${
+                    className={`w-full bg-canvas border ${
                       errors.email ? 'border-red-500' : 'border-control-edge focus:border-brand-readable'
-                    } rounded-xl px-4 py-3.5 text-sm text-white transition-colors placeholder:text-readable-muted font-mono`}
+                    } rounded-xl px-4 py-3.5 text-sm text-ink transition-colors placeholder:text-readable-muted font-mono`}
                   />
                   {errors.email && (
-                    <span className="text-xs text-red-400 font-mono flex items-center gap-1">
+                    <span className="text-xs text-error font-mono flex items-center gap-1">
                       <ShieldAlert className="w-3.5 h-3.5" /> {errors.email}
                     </span>
                   )}
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="contact-business" className="text-xs font-mono font-bold uppercase tracking-wider text-white block">
+                  <label htmlFor="contact-business" className="text-xs font-mono font-bold uppercase tracking-wider text-ink block">
                     Business / Brand Name <span className="text-readable-muted text-[10px]">(Optional)</span>
                   </label>
                   <input
@@ -286,13 +286,13 @@ _Sent via ${BRAND.name} Web Portal_`;
                     value={formData.businessName}
                     onChange={handleInputChange}
                     placeholder="e.g. ABC Store"
-                    className="w-full bg-[#050505] border border-control-edge focus:border-brand-readable rounded-xl px-4 py-3.5 text-sm text-white transition-colors placeholder:text-readable-muted font-mono"
+                    className="w-full bg-canvas border border-control-edge focus:border-brand-readable rounded-xl px-4 py-3.5 text-sm text-ink transition-colors placeholder:text-readable-muted font-mono"
                   />
                 </div>
               </div>
 
               <div className="space-y-3">
-                <label className="text-xs font-mono font-bold uppercase tracking-wider text-white block">
+                <label className="text-xs font-mono font-bold uppercase tracking-wider text-ink block">
                   Select Project Budget Range <span className="text-brand-readable">*</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -306,8 +306,8 @@ _Sent via ${BRAND.name} Web Portal_`;
                         onClick={() => setFormData((prev) => ({ ...prev, budget: opt.id }))}
                         className={`cursor-pointer text-left rounded-2xl p-4 border transition-all duration-300 relative flex flex-col justify-between ${
                           selected
-                            ? 'bg-[#1c1c1c] border-brand-readable shadow-[0_0_20px_rgba(75,114,232,0.3)] ring-1 ring-brand-readable'
-                            : 'bg-[#050505] border-control-edge hover:border-brand-readable'
+                            ? 'bg-selected border-brand-readable shadow-[0_0_20px_rgba(75,114,232,0.3)] ring-1 ring-brand-readable'
+                            : 'bg-canvas border-control-edge hover:border-brand-readable'
                         }`}
                       >
                         {opt.badge && (
@@ -317,7 +317,7 @@ _Sent via ${BRAND.name} Web Portal_`;
                         )}
 
                         <div className="flex items-center justify-between mb-2">
-                          <span className={`text-base font-bold font-heading ${selected ? 'text-brand-readable' : 'text-white'}`}>
+                          <span className={`text-base font-bold font-heading ${selected ? 'text-brand-readable' : 'text-ink'}`}>
                             {opt.title}
                           </span>
                           <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${selected ? 'border-brand-readable bg-brand-action' : 'border-control-edge'}`}>
@@ -325,7 +325,7 @@ _Sent via ${BRAND.name} Web Portal_`;
                           </div>
                         </div>
 
-                        <p className="text-xs text-white/60 font-light leading-tight">
+                        <p className="text-xs text-readable-muted font-light leading-tight">
                           {opt.desc}
                         </p>
                       </button>
@@ -335,7 +335,7 @@ _Sent via ${BRAND.name} Web Portal_`;
               </div>
 
               <div className="space-y-3">
-                <label className="text-xs font-mono font-bold uppercase tracking-wider text-white block">
+                <label className="text-xs font-mono font-bold uppercase tracking-wider text-ink block">
                   Project Type <span className="text-brand-readable">*</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -350,7 +350,7 @@ _Sent via ${BRAND.name} Web Portal_`;
                         className={`py-3.5 px-5 rounded-xl border text-xs font-mono font-bold tracking-wider uppercase transition-all flex items-center justify-between ${
                           selected
                             ? 'bg-[#4B72E8]/10 border-brand-readable text-brand-readable'
-                            : 'bg-[#050505] border-control-edge text-white hover:border-brand-readable'
+                            : 'bg-canvas border-control-edge text-ink hover:border-brand-readable'
                         }`}
                       >
                         <span>{type}</span>
@@ -364,7 +364,7 @@ _Sent via ${BRAND.name} Web Portal_`;
               </div>
 
               <div className="space-y-3">
-                <label className="text-xs font-mono font-bold uppercase tracking-wider text-white block">
+                <label className="text-xs font-mono font-bold uppercase tracking-wider text-ink block">
                   Services Required <span className="text-readable-muted text-[10px]">(Select all that apply)</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -379,7 +379,7 @@ _Sent via ${BRAND.name} Web Portal_`;
                         className={`px-3.5 py-2 rounded-xl text-xs font-mono border transition-all flex items-center gap-2 ${
                           selected
                             ? 'bg-brand-action border-brand-readable text-white shadow-md font-bold'
-                            : 'bg-[#050505] border-control-edge text-white/70 hover:text-white hover:border-brand-readable'
+                            : 'bg-canvas border-control-edge text-ink/70 hover:text-ink hover:border-brand-readable'
                         }`}
                       >
                         {selected && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -391,7 +391,7 @@ _Sent via ${BRAND.name} Web Portal_`;
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="contact-description" className="text-xs font-mono font-bold uppercase tracking-wider text-white block">
+                <label htmlFor="contact-description" className="text-xs font-mono font-bold uppercase tracking-wider text-ink block">
                   Project Description & Requirements
                 </label>
                 <textarea
@@ -401,7 +401,7 @@ _Sent via ${BRAND.name} Web Portal_`;
                   value={formData.description}
                   onChange={handleInputChange}
                   placeholder="Tell Vignesh about your business goals, timelines, or reference websites..."
-                  className="w-full bg-[#050505] border border-control-edge focus:border-brand-readable rounded-xl p-4 text-sm text-white transition-colors placeholder:text-readable-muted font-mono resize-none"
+                  className="w-full bg-canvas border border-control-edge focus:border-brand-readable rounded-xl p-4 text-sm text-ink transition-colors placeholder:text-readable-muted font-mono resize-none"
                 />
               </div>
 

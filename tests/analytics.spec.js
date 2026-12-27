@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { PRELOADER } from './helpers';
 
 const homepage = 'https://vigneshgrowthlab.dev/';
 const measurementId = 'G-FDQ2NEH7L1';
@@ -60,7 +59,7 @@ async function mockMarketingSite(context, baseURL, { blockTag = false } = {}) {
 
 async function visit(page, url = homepage) {
   await page.goto(url);
-  await page.locator(PRELOADER).waitFor({ state: 'detached' });
+  await page.locator('header .theme-toggle:enabled').first().waitFor({ state: 'attached' });
 }
 
 function commands(page) {
@@ -164,7 +163,6 @@ test('persists decline and withdrawal across page loads and sanitises the next o
   await expect(preferences).toBeAttached();
   await expect(page.getByRole('button', { name: 'Accept Analytics' })).toHaveCount(0);
   expect(requests).toEqual([]);
-  await page.locator(PRELOADER).waitFor({ state: 'detached' });
 
   await preferences.click();
   await expect(page.getByRole('heading', { name: 'Optional analytics' })).toBeFocused();

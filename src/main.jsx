@@ -21,7 +21,6 @@ if (page) {
   // Preserve the prerendered homepage while its interactive bundle loads.
   import('./App').then(({ default: App }) => render(<App />)).catch(error => {
     // Keep the prerender readable if the homepage bundle cannot be fetched.
-    root.querySelector('[data-site-preloader]')?.remove()
     root.classList.add('homepage-hydration-failed')
     console.error(error)
   })

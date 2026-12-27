@@ -82,7 +82,7 @@ const AnimatedCard = ({
       />
 
       {/* Main Glass Card Surface */}
-      <div className="relative h-full w-full bg-[#141414]/90 backdrop-blur-2xl rounded-3xl border border-white/10 group-hover:border-[#4B72E8]/60 p-6 sm:p-8 shadow-2xl transition-colors duration-500 overflow-hidden">
+      <div className="relative h-full w-full bg-panel/90 backdrop-blur-2xl rounded-3xl border border-ink/10 group-hover:border-[#4B72E8]/60 p-6 sm:p-8 shadow-2xl transition-colors duration-500 overflow-hidden">
         
         {/* Real-time Mouse Spotlight Layer */}
         <div 

@@ -71,12 +71,12 @@ const ProjectModal = ({ project, onClose }) => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.3 }}
-          className="relative z-50 w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain glass-card bg-[#141414] border-[#4B72E8]/40 rounded-3xl p-6 sm:p-10 shadow-[0_40px_100px_rgba(0,0,0,0.95)] my-auto text-white"
+          className="relative z-50 w-full max-w-4xl max-h-[90vh] overflow-y-auto overscroll-contain glass-card bg-panel border-[#4B72E8]/40 rounded-3xl p-6 sm:p-10 shadow-elevated my-auto text-ink"
         >
           <button
             ref={closeButtonRef}
             onClick={onClose}
-            className="absolute top-6 right-6 p-2.5 rounded-full bg-black/80 border border-control-edge text-white hover:text-brand-readable hover:bg-black transition-all z-20"
+            className="absolute top-6 right-6 p-2.5 rounded-full bg-inset/80 border border-control-edge text-ink hover:text-brand-readable hover:bg-inset transition-all z-20"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -88,23 +88,23 @@ const ProjectModal = ({ project, onClose }) => {
                 CASE STUDY
               </span>
               {project.resultBadge && (
-                <span className="text-xs font-mono text-emerald-400 font-bold">{project.resultBadge}</span>
+                <span className="text-xs font-mono text-success font-bold">{project.resultBadge}</span>
               )}
               {project.location && (
-                <span className="text-[10px] font-mono border border-white/30 px-1.5 py-0.5 text-white/70">{project.location}</span>
+                <span className="text-[10px] font-mono border border-ink/30 px-1.5 py-0.5 text-ink/70">{project.location}</span>
               )}
             </div>
-            <h2 id={titleId} className="text-3xl sm:text-5xl font-black font-heading text-white mb-2">
+            <h2 id={titleId} className="text-3xl sm:text-5xl font-black font-heading text-ink mb-2">
               {project.title}
             </h2>
-            <p className="text-xs sm:text-sm text-white/60 font-mono">
-              <strong className="text-white font-bold">{project.classification}</strong> &bull; Category: <span className="text-brand-readable">{project.category}</span>
+            <p className="text-xs sm:text-sm text-readable-muted font-mono">
+              <strong className="text-ink font-bold">{project.classification}</strong> &bull; Category: <span className="text-brand-readable">{project.category}</span>
             </p>
           </div>
 
-          <div className="relative w-full h-64 sm:h-96 rounded-2xl overflow-hidden border border-white/10 mb-8 bg-black group">
+          <div className="relative w-full h-64 sm:h-96 rounded-2xl overflow-hidden border border-ink/10 mb-8 bg-black group">
             <ProjectImage project={project} />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-panel via-transparent to-transparent" />
 
             <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-center justify-between gap-4">
               {hasUrl ? (
@@ -137,25 +137,25 @@ const ProjectModal = ({ project, onClose }) => {
           {project.results && project.results.length > 0 && (
             <div className="grid grid-cols-3 gap-3 mb-8">
               {project.results.map((r) => (
-                <div key={r.label} className="p-4 rounded-xl bg-black/60 border border-white/10 text-center">
+                <div key={r.label} className="p-4 rounded-xl bg-inset/60 border border-ink/10 text-center">
                   <div className="text-xl sm:text-2xl font-black text-brand-readable font-heading">{r.value}</div>
-                  <div className="text-[10px] font-mono text-white/50 uppercase tracking-wider mt-1">{r.label}</div>
+                  <div className="text-[10px] font-mono text-readable-muted uppercase tracking-wider mt-1">{r.label}</div>
                 </div>
               ))}
             </div>
           )}
 
           <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <div className="p-6 rounded-2xl bg-black/60 border border-white/10">
+            <div className="p-6 rounded-2xl bg-inset/60 border border-ink/10">
               <h4 className="text-xs font-mono uppercase tracking-widest text-brand-readable font-bold mb-3 flex items-center gap-2">
                 <Globe className="w-4 h-4 text-brand-readable" /> The challenge
               </h4>
-              <p className="text-xs sm:text-sm text-white/80 font-light leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink/80 font-light leading-relaxed">
                 {project.objective}
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-black/60 border border-white/10">
+            <div className="p-6 rounded-2xl bg-inset/60 border border-ink/10">
               <h4 className="text-xs font-mono uppercase tracking-widest text-brand-readable font-bold mb-3 flex items-center gap-2">
                 <Layers className="w-4 h-4 text-brand-readable" /> Project focus
               </h4>
@@ -163,7 +163,7 @@ const ProjectModal = ({ project, onClose }) => {
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1 rounded text-xs font-mono bg-white/5 border border-white/10 text-white/80"
+                    className="px-3 py-1 rounded text-xs font-mono bg-ink/5 border border-ink/10 text-ink/80"
                   >
                     {tech}
                   </span>
@@ -172,15 +172,15 @@ const ProjectModal = ({ project, onClose }) => {
             </div>
           </div>
 
-          <div className="mb-8 p-6 sm:p-8 rounded-2xl bg-black/80 border border-white/10">
+          <div className="mb-8 p-6 sm:p-8 rounded-2xl bg-inset/80 border border-ink/10">
             <h4 className="text-xs font-mono uppercase tracking-widest text-brand-readable font-bold mb-4">
               What Was Delivered
             </h4>
             <ul className="grid sm:grid-cols-2 gap-3">
               {project.features.map(([name, description]) => (
-                <li key={name} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/80 font-light">
+                <li key={name} className="flex items-start gap-2.5 text-xs sm:text-sm text-ink/80 font-light">
                   <CheckCircle2 className="w-4 h-4 text-brand-readable shrink-0 mt-0.5" />
-                  <span><strong className="block mb-1 text-white">{name}</strong>{description}</span>
+                  <span><strong className="block mb-1 text-ink">{name}</strong>{description}</span>
                 </li>
               ))}
             </ul>
@@ -188,7 +188,7 @@ const ProjectModal = ({ project, onClose }) => {
 
           <a className="underline" href={projectPath(project)}>Read the project case study</a>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-ink/10">
             {hasUrl ? (
               <a
                 href={project.url}
@@ -214,7 +214,7 @@ const ProjectModal = ({ project, onClose }) => {
             <button
               ref={bottomCloseRef}
               onClick={onClose}
-              className="w-full sm:w-auto px-6 py-3.5 rounded text-xs font-mono uppercase tracking-widest text-white/70 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+              className="w-full sm:w-auto px-6 py-3.5 rounded text-xs font-mono uppercase tracking-widest text-ink/70 hover:text-ink bg-ink/5 hover:bg-ink/10 border border-ink/10 transition-colors"
             >
               Close Overview
             </button>

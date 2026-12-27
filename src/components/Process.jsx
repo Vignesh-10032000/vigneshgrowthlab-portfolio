@@ -7,25 +7,25 @@ const processIcons = [Phone, FileText, Hammer, KeyRound];
 
 const Process = () => {
   return (
-    <section id="process" className="py-28 bg-[#050505] relative z-10 select-none">
+    <section id="process" className="py-28 bg-canvas relative z-10 select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
 
         <div className="flex flex-col items-start space-y-4 mb-16" data-aos="fade-up">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded bg-black/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-xs font-mono uppercase tracking-widest text-white shadow-2xl">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded bg-inset/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-xs font-mono uppercase tracking-widest text-ink shadow-2xl">
             <span className="w-2 h-2 rounded-full bg-[#4B72E8] animate-ping"></span>
             <span className="text-brand-readable font-bold">EPISODE 05</span>
             <span aria-hidden="true" className="text-readable-muted">|</span>
             <span>HOW WE EXECUTE & LAUNCH</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-ink leading-tight">
             A 4-STEP <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4B72E8] via-blue-500 to-cyan-400 drop-shadow-[0_0_30px_rgba(75,114,232,0.4)]">
+            <span className="text-transparent bg-clip-text section-gradient">
               PROVEN WORK PROCESS.
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg text-white/70 font-light leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-lg text-ink/70 font-light leading-relaxed max-w-3xl">
             From the first workflow discussion to installation and handover, the accepted quotation defines the work.
           </p>
         </div>
@@ -51,14 +51,14 @@ const Process = () => {
                       </div>
                     </div>
 
-                    <h3 className="text-lg font-black font-heading text-white mb-1 group-hover:text-brand-readable transition-colors">
+                    <h3 className="text-lg font-black font-heading text-ink mb-1 group-hover:text-brand-readable transition-colors">
                       {step.title}
                     </h3>
                     <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-brand-readable mb-3">
                       {step.subtitle}
                     </span>
 
-                    <p className="text-xs text-white/70 font-light leading-relaxed">
+                    <p className="text-xs text-ink/70 font-light leading-relaxed">
                       {step.description}
                     </p>
                   </div>

@@ -11,7 +11,7 @@ test('production homepage exposes its content and metadata without JavaScript', 
     await expect(page.locator('h1')).toHaveCount(1);
     await expect(page.locator('h1')).toHaveText('VIGNESH GROWTH LAB');
     await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('[data-site-preloader]')).toBeHidden();
+    await expect(page.locator('#home a[href="#work"]')).toBeVisible();
     await expect(page.locator('#service-pos-billing')).toContainText('retailers and restaurants');
     await expect(page.locator('#service-pos-billing')).toBeVisible();
     await expect(page.locator('#work')).toBeVisible();

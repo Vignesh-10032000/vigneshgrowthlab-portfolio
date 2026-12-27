@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { projects } from '../src/data/projects.js';
 import {
-  PRELOADER,
   collectRuntimeIssues,
   gotoHome,
   scrollToSection,
@@ -21,11 +20,13 @@ async function expectImageLoaded(locator) {
 }
 
 test.describe('load & runtime', () => {
-  test('preloader completes and hero renders', async ({ page, request }) => {
+  test('hero and View Our Work render without a preloader', async ({ page, request }) => {
     const initial = await request.get('/');
-    expect(await initial.text()).toContain('data-site-preloader');
+    const html = await initial.text();
+    expect(html).not.toContain('data-site-preloader');
+    expect(html).toContain('View Our Work');
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    await page.locator(PRELOADER).waitFor({ state: 'detached', timeout: 20_000 });
+    await expect(page.locator('#home a[href="#work"]')).toBeVisible();
     await expect(page.locator('#home h1').first()).toBeVisible();
     await expectImageLoaded(page.locator('#home img').first());
   });
@@ -370,7 +371,7 @@ test.describe('animations & interactive sections', () => {
     await page.goto('/projects/nextgen-toys/');
     await page.getByRole('link', { name: 'Discuss your requirements' }).click();
     await expect(page).toHaveURL(/\/#contact$/);
-    await expect(page.locator(PRELOADER)).toHaveCount(0);
+    await expect(page.locator('[data-site-preloader]')).toHaveCount(0);
     await expect.poll(() => page.locator('#contact h2').evaluate(heading => {
       const { top, height } = heading.getBoundingClientRect();
       return height > 0 && top >= 0 && top < window.innerHeight;

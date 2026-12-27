@@ -90,10 +90,10 @@ const About = () => {
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-10 w-full min-h-screen bg-[#050505] text-white pt-24 sm:pt-28 pb-36 sm:pb-48 px-4 sm:px-8 flex flex-col select-none overflow-hidden"
+      className="relative z-10 w-full min-h-screen bg-canvas text-ink pt-24 sm:pt-28 pb-36 sm:pb-48 px-4 sm:px-8 flex flex-col select-none overflow-hidden"
     >
       <div className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none">
-        <div aria-hidden="true" data-decoration="WELCOME" className="welcome-huge-text text-[22vw] sm:text-[18vw] font-black font-netflix uppercase text-white tracking-tighter leading-none whitespace-nowrap opacity-0" />
+        <div aria-hidden="true" data-decoration="WELCOME" className="welcome-huge-text text-[22vw] sm:text-[18vw] font-black font-netflix uppercase text-ink tracking-tighter leading-none whitespace-nowrap opacity-0" />
       </div>
 
       <div className="absolute top-1/4 left-10 w-[500px] h-[500px] bg-[#4B72E8]/15 rounded-full blur-[160px] pointer-events-none"></div>
@@ -101,27 +101,27 @@ const About = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto w-full space-y-16">
         <div className="flex flex-col items-start space-y-4" data-aos="fade-up">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded bg-black/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-xs font-mono uppercase tracking-widest text-white shadow-2xl">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded bg-inset/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-xs font-mono uppercase tracking-widest text-ink shadow-2xl">
             <span className="w-2 h-2 rounded-full bg-[#4B72E8] animate-ping"></span>
             <span className="text-brand-readable font-bold">EPISODE 01</span>
             <span aria-hidden="true" className="text-readable-muted">|</span>
             <span>{ABOUT.episodeLabel}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-ink leading-tight">
             EPISODE SYNOPSIS <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4B72E8] via-blue-500 to-cyan-400 drop-shadow-[0_0_30px_rgba(75,114,232,0.4)]">
+            <span className="text-transparent bg-clip-text section-gradient">
               {ABOUT.title}
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg text-white/70 font-light leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-lg text-ink/70 font-light leading-relaxed max-w-3xl">
             {ABOUT.synopsis}
           </p>
-          <p className="text-sm sm:text-base text-white/60 font-light leading-relaxed max-w-3xl">
+          <p className="text-sm sm:text-base text-readable-muted font-light leading-relaxed max-w-3xl">
             {FOUNDER.bio}
           </p>
-          <p className="text-sm sm:text-base text-white/80 font-medium leading-relaxed max-w-3xl border-l-2 border-[#4B72E8] pl-4">
+          <p className="text-sm sm:text-base text-ink/80 font-medium leading-relaxed max-w-3xl border-l-2 border-[#4B72E8] pl-4">
             {FOUNDER.bioSecondary}
           </p>
 
@@ -139,7 +139,7 @@ const About = () => {
               href={SOCIALS.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 bg-white/5 text-white text-sm font-bold hover:border-[#4B72E8]/60 hover:bg-[#4B72E8]/10 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ink/20 bg-ink/5 text-ink text-sm font-bold hover:border-[#4B72E8]/60 hover:bg-[#4B72E8]/10 transition-colors"
             >
               <Linkedin className="w-4 h-4" />
               LinkedIn
@@ -148,7 +148,7 @@ const About = () => {
               href={SOCIALS.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 bg-white/5 text-white text-sm font-bold hover:border-[#4B72E8]/60 hover:bg-[#4B72E8]/10 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ink/20 bg-ink/5 text-ink text-sm font-bold hover:border-[#4B72E8]/60 hover:bg-[#4B72E8]/10 transition-colors"
             >
               <Github className="w-4 h-4" />
               GitHub
@@ -159,7 +159,7 @@ const About = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div ref={addToRefs} data-aos="fade-right" className="lg:col-span-5">
             <AnimatedCard className="h-full">
-              <div aria-hidden="true" data-decoration="01" className="absolute top-0 right-0 p-6 text-white/5 font-mono text-7xl font-black pointer-events-none" />
+              <div aria-hidden="true" data-decoration="01" className="absolute top-0 right-0 p-6 text-ink/5 font-mono text-7xl font-black pointer-events-none" />
 
               <div className="flex flex-col items-center text-center space-y-5">
                 <div className="relative w-36 h-36 rounded-full p-1 bg-gradient-to-tr from-[#4B72E8] via-indigo-500 to-cyan-400 shadow-2xl">
@@ -172,23 +172,23 @@ const About = () => {
                     height={1050}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full rounded-full object-cover object-top border-4 border-[#050505]"
+                    className="w-full h-full rounded-full object-cover object-top border-4 border-canvas"
                   />
-                  <span className="absolute bottom-1 right-1 w-5 h-5 bg-emerald-400 border-2 border-[#050505] rounded-full shadow-lg shadow-emerald-400/50" />
+                  <span className="absolute bottom-1 right-1 w-5 h-5 bg-emerald-400 border-2 border-canvas rounded-full shadow-lg shadow-emerald-400/50" />
                 </div>
 
                 <div>
-                  <h3 className="text-2xl font-black font-heading text-white">{BRAND.founder}</h3>
+                  <h3 className="text-2xl font-black font-heading text-ink">{BRAND.founder}</h3>
                   <p className="text-xs font-mono font-bold uppercase tracking-widest text-brand-readable mt-1">
                     {FOUNDER.jobTitle}
                   </p>
                 </div>
 
-                <p className="text-sm text-white/70 font-light leading-relaxed">
+                <p className="text-sm text-ink/70 font-light leading-relaxed">
                   &ldquo;{ABOUT.quote}&rdquo;
                 </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-3 w-full text-xs font-mono text-white/70 pt-4 border-t border-white/10">
+                <div className="flex flex-wrap items-center justify-center gap-3 w-full text-xs font-mono text-ink/70 pt-4 border-t border-ink/10">
                   <span className="flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-brand-readable" /> {ABOUT.location}
                   </span>
@@ -215,10 +215,10 @@ const About = () => {
                     </div>
 
                     <div className="space-y-2">
-                      <h3 className="text-lg font-bold font-heading text-white group-hover:text-brand-readable transition-colors">
+                      <h3 className="text-lg font-bold font-heading text-ink group-hover:text-brand-readable transition-colors">
                         {pillar.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-white/70 font-light leading-relaxed">
+                      <p className="text-xs sm:text-sm text-ink/70 font-light leading-relaxed">
                         {pillar.desc}
                       </p>
                     </div>
@@ -230,7 +230,7 @@ const About = () => {
         </div>
 
         <div className="space-y-8" data-aos="fade-up">
-          <h3 className="text-2xl font-black tracking-tight text-white sm:text-3xl">Credentials</h3>
+          <h3 className="text-2xl font-black tracking-tight text-ink sm:text-3xl">Credentials</h3>
           <figure className="my-6 max-w-lg">
             <img src="/images/proof/workstation.webp" srcSet="/images/proof/workstation-small.webp 640w, /images/proof/workstation.webp 1536w"
               sizes="(max-width: 640px) 90vw, 500px" width="1536" height="864" loading="lazy"
@@ -249,7 +249,7 @@ const About = () => {
                   className={`group relative flex items-start gap-4 p-5 sm:p-6 rounded-2xl border transition-all duration-300 ease-out cursor-pointer transform hover:-translate-y-2 hover:scale-[1.025] will-change-transform ${
                     cred.highlight
                       ? 'border-[#4B72E8]/60 bg-[#4B72E8]/10 hover:bg-[#4B72E8]/20 hover:border-[#4B72E8] hover:shadow-[0_16px_36px_rgba(75,114,232,0.35)]'
-                      : 'border-white/10 bg-[#141414]/90 hover:border-[#4B72E8]/60 hover:bg-[#1a1a1a] hover:shadow-[0_16px_36px_rgba(75,114,232,0.25)]'
+                      : 'border-ink/10 bg-panel/90 hover:border-[#4B72E8]/60 hover:bg-selected hover:shadow-[0_16px_36px_rgba(75,114,232,0.25)]'
                   }`}
                 >
                   <div
@@ -262,10 +262,10 @@ const About = () => {
                     <Icon className="w-5 h-5 transition-transform duration-300 group-hover:scale-105" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-brand-readable transition-colors">
+                    <h4 className="text-base sm:text-lg font-bold text-ink group-hover:text-brand-readable transition-colors">
                       {cred.title}
                     </h4>
-                    <p className="mt-1.5 text-xs font-mono text-white/60 inline-flex items-center gap-1.5 group-hover:text-white/90 transition-colors">
+                    <p className="mt-1.5 text-xs font-mono text-readable-muted inline-flex items-center gap-1.5 group-hover:text-ink/90 transition-colors">
                       <span>{cred.linkLabel}</span>
                       <ExternalLink className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
                     </p>

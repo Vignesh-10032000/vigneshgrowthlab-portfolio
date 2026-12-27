@@ -6,10 +6,10 @@ import { waLink } from '../utils/whatsapp';
 
 const ContactCTA = () => {
   return (
-    <section id="contact-cta" className="py-20 bg-[#050505] relative z-10 overflow-hidden select-none">
+    <section id="contact-cta" className="py-20 bg-canvas relative z-10 overflow-hidden select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         
-        <div className="relative glass-card p-10 sm:p-16 rounded-3xl border-[#4B72E8]/30 bg-gradient-to-r from-[#141414] via-[#050505] to-[#141414] overflow-hidden text-center shadow-2xl">
+        <div className="relative glass-card p-10 sm:p-16 rounded-3xl border-[#4B72E8]/30 bg-gradient-to-r from-panel via-canvas to-panel overflow-hidden text-center shadow-2xl">
           
           <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#4B72E8]/20 rounded-full blur-[110px] pointer-events-none" />
 
@@ -28,10 +28,10 @@ const ContactCTA = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-3xl sm:text-5xl font-black font-heading text-white tracking-tight leading-tight mb-8"
+              className="text-3xl sm:text-5xl font-black font-heading text-ink tracking-tight leading-tight mb-8"
             >
               HAVE AN IDEA? <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4B72E8] via-blue-500 to-cyan-400">
+              <span className="text-transparent bg-clip-text section-gradient">
                 TALK TO VIGNESH ON WHATSAPP.
               </span>
             </motion.h2>
@@ -55,7 +55,7 @@ const ContactCTA = () => {
                 href={waLink("Hi Vignesh, I'd like to discuss a project.")}
                 target="_blank"
                 rel="noreferrer"
-                className="px-8 py-4 rounded text-xs font-mono uppercase tracking-widest text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 flex items-center justify-center gap-2 transition-all w-full sm:w-auto"
+                className="px-8 py-4 rounded text-xs font-mono uppercase tracking-widest text-success bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 flex items-center justify-center gap-2 transition-all w-full sm:w-auto"
               >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp ({CONTACT.phoneDisplay})

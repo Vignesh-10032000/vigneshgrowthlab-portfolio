@@ -1,21 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>Page not found | Vignesh Growth Lab</title>
+    <script>
+      try {
+        if (localStorage.getItem('vgl:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch { /* Storage can be disabled. Keep the light default. */ }
+    </script>
+    <!--vgl-styles-->
     <style>
-      body { font: 1rem system-ui, sans-serif; color: #fff; background: #050505; }
+      body { font: 1rem system-ui, sans-serif; color: #10203b; background: white; }
       main { max-width: 40rem; margin: 12vh auto; padding: 1rem; }
-      a { color: #a8bbff; }
+      main a { text-decoration: underline; color: #234cb8; }
+      [data-theme="dark"] body { color: white; background: #050505; }
+      [data-theme="dark"] main a { color: #a8bbff; }
+      main h1 { font-size: 2rem; font-weight: 700; }
+      main p { margin: 1rem 0; }
     </style>
   </head>
-  <body>
+  <body id="top">
     <main>
       <h1>Page not found</h1>
       <p>This address does not lead to a page on Vignesh Growth Lab.</p>
       <a href="/">Return to the homepage</a>
     </main>
+    <!--vgl-footer-->
   </body>
 </html>

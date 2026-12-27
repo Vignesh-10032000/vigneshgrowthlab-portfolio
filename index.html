@@ -1,7 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      try {
+        if (localStorage.getItem('vgl:theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch { /* Storage can be disabled. Keep the light default. */ }
+    </script>
     <!--vgl-head-->
     <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -12,7 +17,7 @@
     
     <noscript>
       <style>
-        [data-site-preloader], #contact form { display: none !important; }
+        #contact form { display: none !important; }
         #root, #root * { cursor: auto !important; }
         #root [data-aos], #root #contact [style*="opacity:0"], #root #contact-cta [style*="opacity:0"] {
           opacity: 1 !important;
@@ -25,7 +30,7 @@
     </noscript>
 
   </head>
-  <body class="bg-[#050505] text-white antialiased selection:bg-[#4B72E8] selection:text-white overflow-x-hidden font-sans">
+  <body class="antialiased selection:bg-[#4B72E8] selection:text-white overflow-x-hidden font-sans">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

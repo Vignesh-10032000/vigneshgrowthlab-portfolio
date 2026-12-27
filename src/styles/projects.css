@@ -1,9 +1,9 @@
 .marketing-page.project-page {
   --page-width: 74rem;
-  --divider: 1px solid #ffffff25;
-  background: #0a101c;
+  --divider: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+  background: var(--project-bg);
 
-  header, footer {
+  header {
     padding-inline: max(5%, calc((100% - var(--page-width)) / 2));
     background: inherit;
     font-size: .875rem;
@@ -13,14 +13,13 @@
   header { border-bottom: var(--divider); }
   header > a { font: 700 1.2rem 'Space Grotesk', sans-serif; gap: .7rem; }
   header nav { column-gap: 1.75rem; }
-  header nav a { text-decoration: none; color: #bdcadd; }
+  header nav a { text-decoration: none; color: var(--article-copy); }
   header nav a:hover { text-decoration: underline; }
-  footer { border-top: var(--divider); }
 
   main { width: min(90%, var(--page-width)); padding-block: 1.75rem 0; }
   main nav { font-size: .8125rem; word-spacing: .35rem; }
   main nav :is(a, span) { word-spacing: normal; }
-  main p { color: #bdcadd; margin: 0; }
+  main p { color: var(--article-copy); margin: 0; }
   h1 {
     margin: 1rem 0;
     font-size: clamp(2.45rem, 5.2vw, 4.5rem);
@@ -40,7 +39,7 @@
     display: flex;
     align-items: center;
     gap: .7rem;
-    color: #a3c4ff;
+    color: var(--article-link);
     font-size: .7rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -81,21 +80,21 @@
     align-items: center;
     gap: .75rem;
     font-size: .8125rem;
-    color: #bdcadd;
+    color: var(--article-copy);
   }
   figcaption { margin-top: .5rem; }
   figcaption a { font-size: inherit; flex-shrink: 0; min-height: 2.5rem; }
   .project-viewer {
     width: min(94vw, 62rem);
-    background: #101929;
-    color: white;
+    background: var(--project-control);
+    color: var(--color-ink);
     border-radius: .9rem;
     border: 1px solid #49648c;
     margin: auto;
     padding: .9rem;
   }
   .project-viewer::backdrop { background: #03070fea; }
-  .project-viewer button { min-height: 2.75rem; color: white; }
+  .project-viewer button { min-height: 2.75rem; color: var(--color-ink); }
   .project-viewer img { width: 100%; max-height: 74dvh; object-fit: contain; margin-top: .5rem; }
   .project-screens, .project-pager {
     display: flex;
@@ -110,10 +109,10 @@
     justify-content: center;
     gap: .65rem;
     min-height: 44px;
-    background: #121e32;
+    background: var(--project-control);
     border: 1px solid #556b8d;
     border-radius: .55rem;
-    color: #dce6ff;
+    color: var(--color-ink);
     cursor: pointer;
   }
   .project-screens button { flex: 1; padding: .45rem; font-weight: 650; }
@@ -124,7 +123,7 @@
     color: white;
     background: #223e73;
   }
-  .project-screens button:hover, .project-pager button:hover { border-color: white; }
+  .project-screens button:hover, .project-pager button:hover { border-color: var(--color-brand-readable); }
   @container (width < 440px) {
     .project-screens button { flex-direction: column; font-size: .75rem; gap: .25rem; }
   }
@@ -151,8 +150,8 @@
     letter-spacing: -.015em;
     margin-bottom: .4rem;
   }
-  .project-example h3 { color: #aac6ff; }
-  .project-features dd { color: #bdcadd; }
+  .project-example h3 { color: var(--article-link); }
+  .project-features dd { color: var(--article-copy); }
   .project-features div + div {
     margin-top: 1.2rem;
     padding-top: 1.2rem;
@@ -178,16 +177,16 @@
     justify-content: space-between;
     align-items: center;
     gap: .6rem;
-    color: white;
+    color: var(--color-ink);
     text-decoration: none;
   }
   .project-gallery h2 a::after { content: ''; position: absolute; inset: 0; }
   .project-gallery h2 svg { flex-shrink: 0; }
-  .project-gallery a:hover { color: #a3c4ff; }
+  .project-gallery a:hover { color: var(--article-link); }
   .project-card-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
   .project-card-meta a {
     position: relative;
-    color: #b4cbff;
+    color: var(--article-link);
     font-size: .875rem;
     font-weight: 650;
     gap: .25rem;

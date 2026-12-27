@@ -124,14 +124,14 @@ const ServicesWheel = () => {
       id="services"
       aria-labelledby="services-heading"
       ref={sectionRef}
-      className="relative z-20 w-full h-screen bg-[#050505] text-white overflow-hidden flex items-center justify-center [perspective:1000px]"
+      className="relative z-20 w-full h-screen bg-canvas text-ink overflow-hidden flex items-center justify-center [perspective:1000px]"
     >
       {servicesData.map((s, i) => (
         <div
           key={`bg-${i}`}
           ref={el => (bgRefs.current[i] = el)}
           className="absolute inset-0 z-0 pointer-events-none opacity-0 transition-none"
-          style={{ backgroundColor: s.bgColor }}
+          style={{ backgroundColor: `color-mix(in srgb, ${s.bgColor} var(--service-tint), white)` }}
         />
       ))}
 
@@ -152,7 +152,7 @@ const ServicesWheel = () => {
       </div>
 
       <div className="absolute top-24 sm:top-24 left-4 sm:left-8 z-30 pointer-events-none" data-aos="fade-down">
-        <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded bg-black/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-[10px] sm:text-xs font-mono uppercase tracking-widest text-white shadow-2xl">
+        <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded bg-inset/80 backdrop-blur-2xl border border-[#4B72E8]/40 text-[10px] sm:text-xs font-mono uppercase tracking-widest text-ink shadow-2xl">
           <span className="w-2 h-2 rounded-full bg-[#4B72E8] animate-ping"></span>
           <span className="text-brand-readable font-bold">EPISODE 02</span>
           <span aria-hidden="true" className="text-readable-muted">|</span>
@@ -230,13 +230,13 @@ const ServicesWheel = () => {
         ref={hintRef}
         className="md:hidden absolute bottom-8 left-0 w-full flex flex-col items-center gap-2 z-30 pointer-events-none"
       >
-        <div className="flex flex-col items-center gap-1 animate-bounce rounded-xl bg-black/80 px-3 py-1.5 text-white">
+        <div className="flex flex-col items-center gap-1 animate-bounce rounded-xl bg-inset/80 px-3 py-1.5 text-ink">
           <span className="text-[11px] tracking-[0.2em] uppercase font-semibold">Scroll</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
             <path d="M12 5v14M5 12l7 7 7-7"/>
           </svg>
         </div>
-        <div aria-hidden="true" className="flex gap-1.5 mt-1 rounded-full bg-black/80 px-2 py-1">
+        <div aria-hidden="true" className="flex gap-1.5 mt-1 rounded-full bg-inset/80 px-2 py-1">
           {servicesData.map((_, i) => (
             <div
               key={`dot-${i}`}
@@ -244,14 +244,14 @@ const ServicesWheel = () => {
               style={{
                 width: i === activeIdx ? '20px' : '6px',
                 height: '6px',
-                background: i === activeIdx ? '#779BFF' : '#A1A1AA'
+                background: i === activeIdx ? 'var(--color-brand-readable)' : 'var(--color-readable-muted)'
               }}
             />
           ))}
         </div>
       </div>
 
-      <div aria-hidden="true" className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 z-30 flex-col gap-3 pointer-events-none rounded-full bg-black/80 p-2">
+      <div aria-hidden="true" className="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 z-30 flex-col gap-3 pointer-events-none rounded-full bg-inset/80 p-2">
         {servicesData.map((_, i) => (
           <div
             key={`pip-${i}`}
@@ -259,7 +259,7 @@ const ServicesWheel = () => {
             style={{
               width: '6px',
               height: i === activeIdx ? '28px' : '6px',
-              background: i === activeIdx ? '#779BFF' : '#A1A1AA'
+              background: i === activeIdx ? 'var(--color-brand-readable)' : 'var(--color-readable-muted)'
             }}
           />
         ))}

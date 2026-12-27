@@ -1,7 +1,5 @@
 import { expect } from '@playwright/test';
 
-export const PRELOADER = 'div.fixed.inset-0.z-\\[99999\\]';
-
 export function collectRuntimeIssues(page, baseURL) {
   const issues = { pageErrors: [], consoleErrors: [], failedRequests: [], badResponses: [] };
   const origin = new URL(baseURL).origin;
@@ -30,7 +28,7 @@ export function collectRuntimeIssues(page, baseURL) {
 
 export async function gotoHome(page) {
   await page.goto('/');
-  await page.locator(PRELOADER).waitFor({ state: 'detached', timeout: 20_000 });
+  await page.locator('header .theme-toggle:enabled').first().waitFor({ state: 'attached' });
 }
 
 export async function scrollToSection(page, selector, settleMs = 900) {
