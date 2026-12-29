@@ -1,7 +1,8 @@
+import WhatsAppIcon from './WhatsAppIcon';
 import ThemeToggle from './ThemeToggle';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, MessageCircle, Play } from 'lucide-react';
+import { Menu, X, Play } from 'lucide-react';
 import { BRAND, NAV_LINKS } from '../data/portfolioData';
 import { waLink } from '../utils/whatsapp';
 
@@ -83,7 +84,7 @@ const Navbar = () => {
             rel="noreferrer"
             className="px-2 2xl:px-3.5 py-2 rounded-lg text-xs font-mono uppercase tracking-wider text-success bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 flex items-center gap-1.5 transition-all"
           >
-            <MessageCircle className="w-3.5 h-3.5" />
+            <WhatsAppIcon className="size-4" />
             <span>WhatsApp</span>
           </a>
 
@@ -146,7 +147,7 @@ const Navbar = () => {
                 rel="noreferrer"
                 className="w-full py-3 rounded-xl text-xs font-mono uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/30 text-success flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4" /> Direct WhatsApp
+                <WhatsAppIcon className="w-4 h-4" /> Direct WhatsApp
               </a>
               <ThemeToggle showLabel />
             </div>

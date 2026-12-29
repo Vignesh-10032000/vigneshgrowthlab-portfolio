@@ -7,7 +7,7 @@ export const CONTACT = {
   whatsappNumber: '918220034139',
   phoneDisplay: '+91 82200 34139',
   phoneHref: 'tel:+918220034139',
-  email: 'vigneshgrowthlab@gmail.com',
+  email: 'contact@vigneshgrowthlab.dev',
   location: 'Pollachi, Coimbatore district, Tamil Nadu',
 };
 
@@ -25,8 +25,7 @@ export const SOCIALS = {
   linkedin: 'https://www.linkedin.com/in/vignesh-prabhu-m-06b173253',
   github: 'https://github.com/Vignesh-10032000',
   instagram: 'https://www.instagram.com/vigneshgrowthlab/',
-  facebook: 'https://www.facebook.com/vigneshgrowthlab.media/',
-  youtube: 'https://www.youtube.com/channel/UCrTHXlg6q3IkQjzJ-nCdWoA',
+  youtube: 'https://www.youtube.com/@vickyswonderworldofficial',
 };
 
 

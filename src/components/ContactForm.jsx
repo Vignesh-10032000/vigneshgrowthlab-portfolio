@@ -1,5 +1,6 @@
+import WhatsAppIcon from './WhatsAppIcon';
 import React, { useState } from 'react';
-import { MessageCircle, Check, ShieldAlert, Phone, Mail, MapPin, Sparkles } from 'lucide-react';
+import { Check, ShieldAlert, Phone, Mail, MapPin, Sparkles } from 'lucide-react';
 import {
   CONTACT,
   BRAND,
@@ -414,7 +415,7 @@ _Sent via ${BRAND.name} Web Portal_`;
                   <span>Opening WhatsApp...</span>
                 ) : (
                   <>
-                    <MessageCircle className="w-5 h-5 fill-current" />
+                    <WhatsAppIcon className="size-5" />
                     Send Enquiry on WhatsApp ({CONTACT.phoneDisplay})
                   </>
                 )}

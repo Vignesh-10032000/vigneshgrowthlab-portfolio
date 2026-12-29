@@ -27,7 +27,7 @@ const homeSchema = {
         { '@type': 'Place', name: 'Pollachi, Coimbatore district, Tamil Nadu' },
         { '@type': 'Country', name: 'India' },
       ],
-      sameAs: [SOCIALS.instagram, SOCIALS.facebook, SOCIALS.youtube],
+      sameAs: [SOCIALS.instagram, SOCIALS.youtube, SOCIALS.linkedin, SOCIALS.github],
       founder: { '@id': url + '#founder' },
     },
     {

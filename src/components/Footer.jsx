@@ -1,20 +1,14 @@
+import SocialLinks from './SocialLinks';
+import WhatsAppIcon from './WhatsAppIcon';
 import {
-  ArrowUp, ArrowUpRight, BadgeCheck, Facebook, Github, Instagram, Linkedin,
-  Mail, MapPin, MessageCircle, Phone, Youtube,
+  ArrowUp, ArrowUpRight, BadgeCheck,
+  Mail, MapPin, Phone,
 } from 'lucide-react';
-import { BRAND, CONTACT, NAV_LINKS, SOCIALS } from '../data/portfolioData';
+import { BRAND, CONTACT, NAV_LINKS } from '../data/portfolioData';
 import { services, servicePath, policyPages } from '../data/marketingPages';
 import { waLink } from '../utils/whatsapp';
 import { emitConversion } from '../utils/conversions';
 import AnalyticsConsent from './AnalyticsConsent';
-
-const profiles = [
-  ['LinkedIn', SOCIALS.linkedin, Linkedin],
-  ['Instagram', SOCIALS.instagram, Instagram],
-  ['Facebook', SOCIALS.facebook, Facebook],
-  ['YouTube', SOCIALS.youtube, Youtube],
-  ['GitHub', SOCIALS.github, Github],
-];
 
 function backToTop() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -34,13 +28,7 @@ export default function Footer({ home = false, staticPage = false }) {
             </a>
             <p>Websites, POS &amp; WhatsApp automation for Tamil Nadu businesses.</p>
           </div>
-          <nav aria-label="Social profiles" className="footer-profiles">
-            {profiles.map(([name, href, Icon]) => (
-              <a key={name} href={href} aria-label={name} title={name} target="_blank" rel="noreferrer">
-                <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-              </a>
-            ))}
-          </nav>
+          <SocialLinks footer />
         </div>
 
         <div className="footer-directory">
@@ -81,7 +69,7 @@ export default function Footer({ home = false, staticPage = false }) {
               <a href={'mailto:' + CONTACT.email}><Mail aria-hidden="true" />{CONTACT.email}</a>
               <p><MapPin aria-hidden="true" />{CONTACT.location}</p>
               <a className="footer-whatsapp" href={waLink()} target="_blank" rel="noreferrer">
-                <MessageCircle aria-hidden="true" />Direct founder WhatsApp
+                <WhatsAppIcon />Direct founder WhatsApp
               </a>
             </address>
             <a href="/msme/" className="footer-msme">

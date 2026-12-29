@@ -1,0 +1,52 @@
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(4px, 1.4vw, 10px);
+}
+
+.hero-profiles { padding-top: .75rem; }
+
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 11vw, 44px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.site-footer .footer-profiles a {
+  border-radius: .75rem;
+  background: #102441;
+  color: #e4efff;
+  border-color: #354c70;
+}
+
+.social-links a svg { width: 20px; height: 20px; }
+.social-links a[aria-label="WhatsApp"] svg,
+.social-links a[aria-label="YouTube"] svg { width: 22px; height: 22px; }
+
+.social-links a:is(:hover, :focus-visible, :active) {
+  background: var(--social-accent);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--social-accent) 35%, transparent);
+}
+
+.social-links a[aria-label="Instagram"]:is(:hover, :focus-visible, :active) {
+  background: linear-gradient(35deg, #ca501d, #bd2067 48%, #6537b5);
+}
+
+.social-links a:focus-visible { outline: 3px solid #76a6ff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .social-links a {
+    transition: transform .22s ease, background-color .2s, color .2s, box-shadow .2s, border-color .2s;
+  }
+  .social-links svg { transition: transform .3s cubic-bezier(.2, 1.7, .4, 1); }
+  .social-links a:is(:hover, :focus-visible) { transform: translateY(-3px); }
+  .social-links a:is(:hover, :focus-visible) svg { transform: scale(1.12); }
+  .social-links a:active { transform: scale(.94); }
+}

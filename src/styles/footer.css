@@ -71,19 +71,6 @@
 }
 
 .footer-masthead p { margin-top: 1rem; }
-.footer-profiles { display: flex; flex-wrap: wrap; gap: .65rem; }
-.footer-profiles a {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid #354c70;
-  border-radius: .75rem;
-  background: #102441;
-  color: #e4efff;
-}
-
-.footer-profiles a:hover { background: #214487; border-color: var(--footer-blue); }
 
 .footer-directory {
   display: grid;
@@ -195,7 +182,6 @@
   }
   .footer-directory li a { display: block; min-height: 2.75rem; padding-block: .6rem; }
   .footer-contact .footer-whatsapp { width: 100%; }
-  .footer-profiles { gap: .5rem; }
   .footer-meta { padding: 1.25rem 0; gap: .55rem; font-size: .75rem; }
   .footer-meta > div { gap: 1.25rem; }
   .site-footer:has(+ .floating-whatsapp) .footer-meta {

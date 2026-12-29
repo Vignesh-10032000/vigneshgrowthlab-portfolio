@@ -1,6 +1,7 @@
+import WhatsAppIcon from './WhatsAppIcon';
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Sparkles, Play } from 'lucide-react';
+import { Sparkles, Play } from 'lucide-react';
 import { CONTACT, BRAND } from '../data/portfolioData';
 import { waLink } from '../utils/whatsapp';
 
@@ -57,7 +58,7 @@ const ContactCTA = () => {
                 rel="noreferrer"
                 className="px-8 py-4 rounded text-xs font-mono uppercase tracking-widest text-success bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 flex items-center justify-center gap-2 transition-all w-full sm:w-auto"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 WhatsApp ({CONTACT.phoneDisplay})
               </a>
             </motion.div>
